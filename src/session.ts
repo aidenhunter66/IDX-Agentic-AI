@@ -13,6 +13,8 @@ export interface UserSession {
   pool?: string;
   hasView?: string;
   lastResults?: ListingRow[];
+  // Numbered listings last shown by any skill, so "similar to #2" can be resolved.
+  lastShown?: { n: number; listingId: string }[];
   conversationStep: number;
   asked: string[];      // follow-up questions already asked, so each is asked once
   pending?: string;     // field the last reply was asking about, if any

@@ -84,8 +84,9 @@ async function showResults(userId: string, session: UserSession, page: number) {
     return `${header}\nThat's all ${total} listings. Add a filter to refine, or say "start over".`;
   }
 
-  updateSession(userId, { ...session, page, lastResults: rows });
   const from = (page - 1) * PAGE_SIZE + 1;
+  const lastShown = rows.map((r, i) => ({ n: from + i, listingId: r.L_ListingID }));
+  updateSession(userId, { ...session, page, lastResults: rows, lastShown });
   const hasMore = from + rows.length - 1 < total;
   return [
     header,

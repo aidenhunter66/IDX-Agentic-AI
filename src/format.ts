@@ -1,5 +1,6 @@
 import type { ListingRow, SoldRow } from "./listings.ts";
 import type { MarketStats } from "./market.ts";
+import type { CompCheck } from "./recommend.ts";
 
 const money = (n: number | null) => (n == null ? "?" : "$" + Math.round(n).toLocaleString("en-US"));
 const num = (n: number | string | null) => (n == null || n === "" ? "?" : String(Number(n)));
@@ -62,4 +63,14 @@ export function marketSummary(s: MarketStats) {
 export function marketCompareLine(s: MarketStats) {
   return `*${s.area}*: ${money(s.medianPrice)} median · ${money(s.medianPpsf)}/sqft · ${num(s.medianDom)} DOM · ${pct(s.saleToListPct)} of asking · ${s.sales.toLocaleString("en-US")} sales` +
     (s.market ? ` · ${s.market}` : "");
+}
+
+// One line comparing a list price to recent comparable sales.
+export function compLine(c: CompCheck) {
+  if (c.compPrice == null || c.deltaPct == null) return "Comps: not enough recent similar-size sales to compare";
+  const verdict = Math.abs(c.deltaPct) <= 5 ? "in line with comps"
+    : `${Math.abs(c.deltaPct).toFixed(1)}% ${c.deltaPct > 0 ? "above" : "below"} comps`;
+  const few = c.compCount < 3 ? ", few comps" : "";
+  const kind = c.sameType ? "same-type, similar-size" : "similar-size";
+  return `Comps: ~${money(c.compPrice)} (${c.compCount} ${kind} sale${c.compCount === 1 ? "" : "s"}, last 6 mo${few}) · *${verdict}*`;
 }

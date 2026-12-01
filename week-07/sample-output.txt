@@ -1,0 +1,78 @@
+$ node skills/recommend/recommend.ts "615 E Howard Street, Pasadena"
+Homes similar to *615 E Howard Street, Pasadena* ($1,175,000 · 3 bd · 924 sqft)
+This home: Comps: ~$936,005 (21 same-type, similar-size sales, last 6 mo) · *25.5% above comps*
+
+*1. 1098 Bresee Avenue, Pasadena 91104*
+$1,200,000 · 3 bd / 2 ba · 1,494 sqft
+SingleFamilyResidence · View
+MLS# 1184973992 · 14 photos
+Similarity: 91/100
+Comps: ~$1,390,188 (67 same-type, similar-size sales, last 6 mo) · *13.7% below comps*
+
+*2. 1280 E Woodbury, Pasadena 91104*
+$1,198,000 · 3 bd / 2 ba · 1,339 sqft
+SingleFamilyResidence · View
+MLS# 1160073148 · 40 photos
+Similarity: 90/100
+Comps: ~$1,258,229 (52 same-type, similar-size sales, last 6 mo) · *in line with comps*
+
+*3. 1660 Wagner, Pasadena 91106*
+$1,149,000 · 3 bd / 2 ba · 1,424 sqft
+SingleFamilyResidence · View
+MLS# 1173193617 · 32 photos
+Similarity: 90/100
+Comps: ~$1,331,499 (65 same-type, similar-size sales, last 6 mo) · *13.7% below comps*
+
+*4. 1383 N Oxford, Pasadena 91104*
+$1,200,000 · 3 bd / 2 ba · 1,452 sqft
+SingleFamilyResidence · View
+MLS# 1178040614 · 34 photos
+Similarity: 90/100
+Comps: ~$1,350,740 (66 same-type, similar-size sales, last 6 mo) · *11.2% below comps*
+
+*5. 3750 Blanche Street, Pasadena 91107*
+$1,300,000 · 3 bd / 1 ba · 1,064 sqft
+SingleFamilyResidence · View
+MLS# 1174217184 · 54 photos
+Similarity: 88/100
+Comps: ~$1,080,950 (33 same-type, similar-size sales, last 6 mo) · *20.3% above comps*
+
+$ node skills/recommend/recommend.ts "435 8th Street, Hermosa Beach"
+Homes similar to *435 8th Street, Hermosa Beach* ($1,049,000 · 1 bd · 480 sqft)
+This home: Comps: ~$858,314 (1 similar-size sale, last 6 mo, few comps) · *22.2% above comps*
+
+*1. 1600 Ardmore Avenue 134, Hermosa Beach 90254*
+$750,000 · 1 bd / 1 ba · 607 sqft
+Townhouse · View
+MLS# 1158380047 · 31 photos
+Similarity: 77/100
+Comps: ~$1,081,999 (4 similar-size sales, last 6 mo) · *30.7% below comps*
+
+*2. 1707 Pacific Coast 507, Hermosa Beach 90254*
+$640,000 · 1 bd / 1 ba · 723 sqft
+Condominium · View · HOA $620/mo
+MLS# 1169346890 · 33 photos
+Similarity: 73/100
+Comps: ~$626,869 (4 same-type, similar-size sales, last 6 mo) · *in line with comps*
+
+*3. 1600 Ardmore 234, Hermosa Beach 90254*
+$590,000 · 1 bd / 1 ba · 607 sqft
+Condominium · View · HOA $735/mo
+MLS# 1178696130 · 34 photos
+Similarity: 72/100
+Comps: ~$1,081,999 (4 similar-size sales, last 6 mo) · *45.5% below comps*
+
+*4. 214 Walnut Avenue, Huntington Beach 92648*
+$1,050,000 · 1 bd / 1 ba · 416 sqft
+SingleFamilyResidence · View
+MLS# 1041257395 · 14 photos
+Similarity: 71/100
+Comps: not enough recent similar-size sales to compare
+
+*5. 1 Jib Street 103, Marina Del Rey 90292*
+$1,050,000 · 1 bd / 1 ba · 750 sqft
+Condominium · View · HOA $410/mo
+MLS# 1169319006 · 31 photos
+Similarity: 71/100
+Comps: ~$623,051 (2 similar-size sales, last 6 mo, few comps) · *68.5% above comps*
+

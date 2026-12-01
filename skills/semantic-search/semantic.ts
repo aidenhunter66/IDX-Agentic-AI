@@ -4,6 +4,7 @@ import { parsePropertyQuery } from "../property-search/parser.ts";
 import { describeFilters } from "../../src/conversation.ts";
 import { listingCard } from "../../src/format.ts";
 import { closePool } from "../../src/db.ts";
+import { updateSession } from "../../src/session.ts";
 
 const TOP_K = 5;
 
@@ -44,6 +45,8 @@ if (import.meta.main) {
     if (results.length === 0) {
       console.log("No active listings match those filters. Try removing one (city, price, beds...).");
     } else {
+      // Remember the numbering so "similar to #2" works next (recommend skill).
+      updateSession("default", { lastShown: results.map(({ row }, i) => ({ n: i + 1, listingId: row.L_ListingID })) });
       console.log(`Top ${results.length} closest matches:\n`);
       console.log(results.map(({ row, score }, i) =>
         `${listingCard(row, i + 1)}\nMatch: ${(score * 100).toFixed(0)}%`).join("\n\n"));
