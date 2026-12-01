@@ -1,0 +1,39 @@
+$ node skills/knowledge/ask.ts "What does DOM mean?"
+*DOM* stands for **Days on Market** — the number of days a property has been listed for sale. It's typically counted from when the listing goes live until the seller accepts an offer (and the home goes under contract), or until today if still active.
+
+Low DOM = homes selling quickly (hot market)
+High DOM = homes sitting longer
+
+_Sources: Real Estate Glossary_
+
+$ node skills/knowledge/ask.ts "What columns are in california_sold?"
+The **california_sold** table has 46 columns:
+
+ListingKey, ViewYN, WaterfrontYN, BasementYN, PoolPrivateYN, OriginalListPrice, CloseDate, ClosePrice, ListAgentFirstName, ListAgentLastName, Latitude, Longitude, UnparsedAddress, PropertyType, LivingArea, ListPrice, DaysOnMarket, ListOfficeName, BuyerOfficeName, ListAgentFullName, BuyerAgentFirstName, BuyerAgentLastName, AttachedGarageYN, ParkingTotal, PropertySubType, LotSizeAcres, SubdivisionName, YearBuilt, BathroomsTotalInteger, City, BedroomsTotal, PurchaseContractDate, ListingContractDate, StateOrProvince, MiddleOrJuniorSchool, FireplaceYN, Stories, HighSchool, Levels, MainLevelBedrooms, NewConstructionYN, GarageSpaces, HighSchoolDistrict, PostalCode, AssociationFee, LotSizeSquareFeet
+
+_Sources: Database Schema_
+
+$ node skills/knowledge/ask.ts "What is a list-to-close ratio?"
+The *list-to-close ratio* (also called *sale-to-list ratio* or *close-to-list ratio*) compares what a home sold for with what it was listed for.
+
+**Formula:** ClosePrice / ListPrice × 100%
+
+**What it means:**
+- *100%* = home sold exactly at asking price
+- *Above 100%* (e.g., 104%) = buyers paid over asking, signals a *seller's market*
+- *Below 100%* (e.g., 96%) = homes selling under asking, *buyers have negotiating power*
+
+You can also use the *original list price* instead to show the total discount from the first asking price, including any price cuts.
+
+_Sources: Real Estate Glossary_
+
+$ node skills/knowledge/ask.ts "What is L_Keyword2 in rets_property?"
+*L_Keyword2* is an **int** field in rets_property that represents the number of **bedrooms**.
+
+_Sources: Database Schema_
+
+$ node skills/knowledge/ask.ts "What is the capital of France?"
+I don't have that in my sources. The context provided only covers real estate terminology and property fields, not geography or capital cities.
+
+_Sources: Real Estate Glossary, Trestle RESO Property Fields_
+

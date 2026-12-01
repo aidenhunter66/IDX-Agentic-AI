@@ -14,6 +14,7 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 | `python/` | Analytics, embeddings, RAG |
 | `tests/` | Test queries and suites |
 | `docs/` | Architecture and schema notes |
+| `knowledge/` | RAG source documents (glossary, generated schema and market summaries) |
 | `week-N/` | Weekly deliverable evidence (screenshots, demos) |
 
 ## Setup
@@ -21,6 +22,7 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 2. Import `rets_property.sql` and `california_sold.sql` into a MySQL database named `idx_exchange`.
 3. Copy `.env.example` to `~/.openclaw/.env` and fill in the values. `OPENAI_EMBEDDINGS_KEY` is a direct OpenAI key (`sk-...`), separate from the UCSB AI Commons gateway key, because the gateway has no embeddings model.
 4. Build the embeddings index once (~$0.50): `node skills/semantic-search/build-index.ts`. Vectors are saved to `data/` (gitignored).
+5. Build the RAG knowledge index (seconds, under $0.01): `node skills/knowledge/build-knowledge.ts`. Regenerates `knowledge/schema.md` and `knowledge/market-summaries.md` and downloads the Trestle RESO field docs into `data/`.
 
 ## Progress
 - [x] Week 0: Environment setup ([proof: WhatsApp round-trip](week-0/week0-agentic-ai.png))
