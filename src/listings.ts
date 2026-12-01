@@ -67,22 +67,39 @@ function activeWhere(filters: PropertyFilters) {
   return { where, params };
 }
 
+const LISTING_COLUMNS = `
+  L_ListingID, L_DisplayId, L_Address, L_City, L_Zip,
+  L_SystemPrice AS price, L_Keyword2 AS beds, LM_Dec_3 AS baths,
+  LM_Int2_3 AS sqft, L_Type_ AS type, L_Status AS status,
+  LMD_MP_Latitude AS lat, LMD_MP_Longitude AS lng,
+  YearBuilt, AssociationFee, DaysOnMarket,
+  PoolPrivateYN, ViewYN, FireplaceYN, PhotoCount,
+  LA1_UserFirstName, LA1_UserLastName, LO1_OrganizationName`;
+
 export async function searchActiveListings(filters: PropertyFilters, page = 1, limit = 10) {
   const offset = (page - 1) * limit;
   const { where, params } = activeWhere(filters);
-  const sql = `
-    SELECT
-      L_ListingID, L_DisplayId, L_Address, L_City, L_Zip,
-      L_SystemPrice AS price, L_Keyword2 AS beds, LM_Dec_3 AS baths,
-      LM_Int2_3 AS sqft, L_Type_ AS type, L_Status AS status,
-      LMD_MP_Latitude AS lat, LMD_MP_Longitude AS lng,
-      YearBuilt, AssociationFee, DaysOnMarket,
-      PoolPrivateYN, ViewYN, FireplaceYN, PhotoCount,
-      LA1_UserFirstName, LA1_UserLastName, LO1_OrganizationName
-    FROM rets_property ${where}
-    ORDER BY L_SystemPrice ASC LIMIT ? OFFSET ?
-  `;
+  const sql = `SELECT ${LISTING_COLUMNS} FROM rets_property ${where} ORDER BY L_SystemPrice ASC LIMIT ? OFFSET ?`;
   return query<ListingRow>(sql, [...params, limit, offset]);
+}
+
+// Primary keys (rets_property.id) of every active listing matching the filters.
+// Used by semantic search to rank only listings that pass the hard filters.
+export async function activeListingIds(filters: PropertyFilters) {
+  const { where, params } = activeWhere(filters);
+  const rows = await query<{ id: number }>(`SELECT id FROM rets_property ${where}`, params);
+  return rows.map((r) => r.id);
+}
+
+// Listings by primary key, returned in the same order as `ids`.
+export async function getListingsByIds(ids: number[]) {
+  if (ids.length === 0) return [];
+  const rows = await query<ListingRow & { id: number }>(
+    `SELECT id, ${LISTING_COLUMNS} FROM rets_property WHERE id IN (${ids.map(() => "?").join(", ")})`,
+    ids
+  );
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  return ids.map((id) => byId.get(id)).filter((r) => r != null);
 }
 
 export async function countActiveListings(filters: PropertyFilters) {

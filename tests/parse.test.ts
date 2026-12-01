@@ -14,7 +14,15 @@ test("handbook example", async () => {
 
 test("price written as '2 mil'", async () => {
   const result = await parsePropertyQuery("2 bed condo in Los Angeles under 2 mil");
-  assert.equal(result.maxPrice, 2000000);   // known limitation: parser returns 2 (space before "mil")
+  assert.equal(result.maxPrice, 2000000);   // used to return 2: the regex didn't allow a space before the unit
+});
+
+test("price unit after a space, any spelling", async () => {
+  assert.equal((await parsePropertyQuery("beach cottage under 1.5 M")).maxPrice, 1500000);
+  assert.equal((await parsePropertyQuery("condo under 3 million")).maxPrice, 3000000);
+  assert.equal((await parsePropertyQuery("condo under 900 k")).maxPrice, 900000);
+  assert.equal((await parsePropertyQuery("condo under $750,000")).maxPrice, 750000);
+  assert.equal((await parsePropertyQuery("condo under 900 more or less")).maxPrice, 900);
 });
 
 test("baths with a decimal (2.5 bath)", async () => {
@@ -50,6 +58,12 @@ test("type test --> land", async () => {
 test("how many square feet", async () => {
   const result = await parsePropertyQuery("2 bed 1 bath in san Jose with 800 sqft");
   assert.equal(result.sqft, 800);
+});
+
+test("'land' inside another word isn't a property type", async () => {
+  assert.equal((await parsePropertyQuery("homes in Oakland under 900k")).type, null);
+  assert.equal((await parsePropertyQuery("home with a kitchen island")).type, null);
+  assert.equal((await parsePropertyQuery("3 bed condos in Irvine")).type, "Condominium");
 });
 
 test("no pool mentioned -> null", async () => {

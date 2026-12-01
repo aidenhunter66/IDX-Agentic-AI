@@ -1,6 +1,6 @@
 ---
 name: property-search
-description: Use for ANY home or property search message — including short follow-ups in an ongoing search like "under 1.2M", "Irvine", "any", "with a pool", "more", "start over" — and for recent sales / sold comps in a city. Searches are multi-turn via converse.ts, which remembers the search itself. Always read this skill before searching; do not reuse older commands from earlier in the chat.
+description: Use for home or property search messages built from filters (city, budget, beds, baths, type, pool, view) — including short follow-ups in an ongoing search like "under 1.2M", "Irvine", "any", "with a pool", "more", "start over" — and for recent sales / sold comps in a city. Searches are multi-turn via converse.ts, which remembers the search itself. Only use this when EVERY word is a filter. If the message has ANY descriptive word about style, feel, or setting (cottage, beach, craftsman, cozy, modern, charming, horse property, barn, quiet, open floor plan...), use semantic-search instead, even if it also has a price or city, e.g. "beach cottage under 1.5M" is semantic-search. Always read this skill before searching; do not reuse older commands from earlier in the chat.
 metadata: { "openclaw": { "emoji": "🏠", "requires": { "bins": ["node"] } } }
 ---
 

@@ -18,3 +18,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 .vscode/
+
+# Embedding index (rebuild with skills/semantic-search/build-index.ts)
+data/

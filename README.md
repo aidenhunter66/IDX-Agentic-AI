@@ -19,7 +19,8 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 ## Setup
 1. Install OpenClaw and run `openclaw onboard`.
 2. Import `rets_property.sql` and `california_sold.sql` into a MySQL database named `idx_exchange`.
-3. Copy `.env.example` to `~/.openclaw/.env` and fill in the values.
+3. Copy `.env.example` to `~/.openclaw/.env` and fill in the values. `OPENAI_EMBEDDINGS_KEY` is a direct OpenAI key (`sk-...`), separate from the UCSB AI Commons gateway key, because the gateway has no embeddings model.
+4. Build the embeddings index once (~$0.50): `node skills/semantic-search/build-index.ts`. Vectors are saved to `data/` (gitignored).
 
 ## Progress
 - [x] Week 0: Environment setup ([proof: WhatsApp round-trip](week-0/week0-agentic-ai.png))

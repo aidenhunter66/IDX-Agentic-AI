@@ -1,0 +1,101 @@
+$ node skills/semantic-search/semantic.ts "charming craftsman with character in Pasadena"
+Filters: Pasadena
+Top 5 closest matches:
+
+*1. 615 E Howard Street, Pasadena 91104*
+$1,175,000 · 3 bd / 2 ba · 924 sqft
+SingleFamilyResidence · View
+MLS# 1185904080 · 21 photos
+Match: 70%
+
+*2. 380 Dearborn Street, Pasadena 91104*
+$1,015,000 · 2 bd / 1 ba · 1,244 sqft
+SingleFamilyResidence · View
+MLS# 1176236993 · 22 photos
+Match: 70%
+
+*3. 790 N El Molino Avenue, Pasadena 91104*
+$1,950,000 · 6 bd / 6 ba · 3,544 sqft
+SingleFamilyResidence
+MLS# 1179871313 · 34 photos
+Match: 69%
+
+*4. 525 E Jackson Street, Pasadena 91104*
+$2,098,000 · 4 bd / 4 ba · 2,198 sqft
+SingleFamilyResidence · Pool · View
+MLS# 1190231207 · 57 photos
+Match: 69%
+
+*5. 1848 N Oxford Avenue, Pasadena 91104*
+$899,000 · 2 bd / 1 ba · 720 sqft
+SingleFamilyResidence
+MLS# 1190544049 · 25 photos
+Match: 69%
+
+$ node skills/semantic-search/semantic.ts "beach cottage under 1.5M"
+Filters: under $1,500,000
+Top 5 closest matches:
+
+*1. 435 8th Street, Hermosa Beach 90254*
+$1,049,000 · 1 bd / 1 ba · 480 sqft
+SingleFamilyResidence · View
+MLS# 1162123582 · 10 photos
+Match: 55%
+
+*2. 5928 E The Toledo, Long Beach 90803*
+$1,475,000 · 2 bd / 1 ba · 1,114 sqft
+SingleFamilyResidence
+MLS# 1191035497 · 51 photos
+Match: 54%
+
+*3. 1802 Rindge Lane, Redondo Beach 90278*
+$1,234,800 · 2 bd / 1 ba · 831 sqft
+SingleFamilyResidence · View
+MLS# 1176271540 · 62 photos
+Match: 53%
+
+*4. 400 Sonoma Avenue, Seaside 93955*
+$525,000 · 1 bd / 1 ba · 686 sqft
+SingleFamilyResidence
+MLS# 1152847032 · 2 photos
+Match: 53%
+
+*5. 1456 Manhattan Beach Boulevard G, Manhattan Beach 90266*
+$1,198,000 · 2 bd / 3 ba · 1,152 sqft
+Townhouse · HOA $250/mo
+MLS# 1178015312 · 29 photos
+Match: 52%
+
+$ node skills/semantic-search/semantic.ts "horse property with a barn and lots of land"
+Top 5 closest matches:
+
+*1. 30751 Sharp, Shafter 93263*
+$800,000 · 3 bd / 2 ba · 1,440 sqft
+ManufacturedOnLand · View
+MLS# 1155789393 · 73 photos
+Match: 57%
+
+*2. 9029 Wildwood Avenue, Sun Valley 91352*
+$1,795,000 · 3 bd / 3 ba · 1,713 sqft
+SingleFamilyResidence · View
+MLS# 1178784453 · 39 photos
+Match: 55%
+
+*3. 2651 W Avenue N12, Palmdale 93551*
+$1,099,999 · 5 bd / 4 ba · 3,407 sqft
+SingleFamilyResidence · Pool
+MLS# 1183347276 · 75 photos
+Match: 55%
+
+*4. 7017 Via Mariposa Sur, Bonsall 92003*
+$3,675,000 · 4 bd / 4 ba · 4,100 sqft
+SingleFamilyResidence · Pool · View · HOA $270/mo
+MLS# 1155346293 · 37 photos
+Match: 55%
+
+*5. 37220 Quarter Valley Road, Temecula 92592*
+$1,595,000 · 3 bd / 2 ba · 1,344 sqft
+SingleFamilyResidence · View
+MLS# 1144945196 · 24 photos
+Match: 55%
+
