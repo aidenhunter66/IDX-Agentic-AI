@@ -1,0 +1,7 @@
+{
+  "id": "idx-whatsapp",
+  "name": "IDX WhatsApp",
+  "description": "Answers WhatsApp DMs with the IDX real estate orchestrator directly, without an LLM in between.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

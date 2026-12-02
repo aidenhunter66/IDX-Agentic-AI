@@ -14,6 +14,7 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 | `python/` | Analytics, embeddings, RAG |
 | `tests/` | Test queries and suites |
 | `docs/` | Architecture and schema notes |
+| `whatsapp-plugin/` | Week 10 OpenClaw plugin: WhatsApp DMs → `onWhatsAppMessage` → orchestrator |
 | `knowledge/` | RAG source documents (glossary, generated schema and market summaries) |
 | `week-N/` | Weekly deliverable evidence (screenshots, demos) |
 
@@ -24,6 +25,7 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 4. Build the embeddings index once (~$0.50): `node skills/semantic-search/build-index.ts`. Vectors are saved to `data/` (gitignored).
 5. Build the RAG knowledge index (seconds, under $0.01): `node skills/knowledge/build-knowledge.ts`. Regenerates `knowledge/schema.md` and `knowledge/market-summaries.md` and downloads the Trestle RESO field docs into `data/`.
 6. Make the Week 9 orchestrator the single entry point: in `~/.openclaw/openclaw.json` set `agents.entries.main.skills` to `["orchestrator"]`. The other skill folders stay as standalone CLIs that the orchestrator reuses.
+7. Week 10 WhatsApp layer: link the plugin so WhatsApp DMs go straight to the orchestrator (from your OpenClaw checkout): `node openclaw.mjs plugins install --link <repo>/whatsapp-plugin --force --accept-capabilities`, then restart the gateway.
 
 ## Progress
 - [x] Week 0: Environment setup ([proof: WhatsApp round-trip](week-0/week0-agentic-ai.png))

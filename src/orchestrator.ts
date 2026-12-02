@@ -89,6 +89,8 @@ const RULES: Record<Agent, RegExp> = {
 const DESCRIPTIVE = /\b(cottage|bungalow|beach|ocean ?front|waterfront|craftsman|spanish|victorian|mid-?century|modern|contemporary|farmhouse|cabin|ranch[- ]style|horse|barn|acreage|cozy|charming|quiet|private|secluded|open floor plan|updated|remodeled|renovated|turnkey|move-in ready|fixer|luxury|historic|walkable|garden|big (?:back)?yard|large (?:back)?yard|guest house|adu|vineyard)\b/i;
 const HOME_WORD = /\b(homes?|houses?|condos?|townho(?:me|use)s?|propert(?:y|ies)|places?|cottages?|bungalows?|cabins?)\b/i;
 const AFFORDABLE = /\b(affordable|cheap(?:er|est)?|inexpensive|budget|starter|entry[- ]level|low[- ]priced)\b/i;
+// Greetings and thanks are never an answer to "Which city?" or "What budget?".
+const SMALL_TALK = /^\s*(hi|hello|hey|yo|thanks|thank you|thx|ok|okay|cool|great|bye|good (morning|afternoon|evening))\b[\s!.]*$/i;
 const FOLLOW_UP = /^\s*(more|next( page| 5)?|show more|start over|new search|reset|any|anything|no preference|no limit|skip)\s*[.!]?\s*$/i;
 
 function rulesClassify(text: string, filters: PropertyFilters, cities: string[], hasPlace: boolean): Agent[] {
@@ -174,7 +176,7 @@ export async function classifyIntent(text: string, userId = "default"): Promise<
     return finish([session.lastAgent as Agent], "follow-up");
   }
   if (agents.length === 0 || (short && agents.every((a) => a === "search"))) {
-    if ((session.pending && short) || (session.lastResults && FOLLOW_UP.test(text))) {
+    if ((session.pending && short && !SMALL_TALK.test(text)) || (session.lastResults && FOLLOW_UP.test(text))) {
       return finish(["search"], "follow-up");
     }
   }

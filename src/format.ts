@@ -5,9 +5,11 @@ import type { CompCheck } from "./recommend.ts";
 const money = (n: number | null) => (n == null ? "?" : "$" + Math.round(n).toLocaleString("en-US"));
 const num = (n: number | string | null) => (n == null || n === "" ? "?" : String(Number(n)));
 
-// WhatsApp formatting: *bold*, plain lines, no tables or headers.
+// WhatsApp card in the handbook's Week 10 style (🏠 💰 🛏 📐 📅): *bold*, plain
+// lines, no tables or headers.
 export function listingCard(row: ListingRow, index: number) {
-  const features = [
+  const details = [
+    row.DaysOnMarket != null ? `📅 ${row.DaysOnMarket} day${row.DaysOnMarket === 1 ? "" : "s"} on market` : null,
     row.type,
     row.PoolPrivateYN === "1" ? "Pool" : null,
     row.ViewYN === "1" ? "View" : null,
@@ -15,9 +17,9 @@ export function listingCard(row: ListingRow, index: number) {
   ].filter(Boolean);
 
   return [
-    `*${index}. ${row.L_Address}, ${row.L_City} ${row.L_Zip}*`,
-    `${money(row.price)} · ${num(row.beds)} bd / ${num(row.baths)} ba · ${row.sqft ? row.sqft.toLocaleString("en-US") : "?"} sqft`,
-    features.length ? features.join(" · ") : null,
+    `🏠 *${index}. ${row.L_Address}, ${row.L_City} ${row.L_Zip}*`,
+    `💰 ${money(row.price)} | 🛏 ${num(row.beds)}bd/${num(row.baths)}ba | 📐 ${row.sqft ? row.sqft.toLocaleString("en-US") : "?"} sqft`,
+    details.length ? details.join(" · ") : null,
     `MLS# ${row.L_DisplayId} · ${row.PhotoCount ?? 0} photos`,
   ].filter(Boolean).join("\n");
 }

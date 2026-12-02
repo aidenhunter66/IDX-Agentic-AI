@@ -1,0 +1,172 @@
+════════ USER: 3 bed homes in Irvine under 1.5M
+Any preference — condo, townhome, or single family? (or say "any")
+
+════════ USER: hi
+I can help you find homes, check a city's market, find homes similar to one you like, explain real estate terms, or draft an email. For example: "3 bed homes in Irvine under 1.5M" or "Are prices rising in Pasadena?"
+
+════════ USER: any
+Searching: Irvine · under $1,500,000 · 3+ bd
+Found 156 active listings (showing 1–5, cheapest first):
+
+🏠 *1. 44 Fallbrook, Irvine 92604*
+💰 $735,000 | 🛏 3bd/2ba | 📐 1,084 sqft
+📅 61 days on market · Condominium · View · HOA $393/mo
+MLS# 1177293155 · 25 photos
+
+🏠 *2. 15 Brookfield, Irvine 92604*
+💰 $799,000 | 🛏 3bd/2ba | 📐 1,220 sqft
+📅 4 days on market · Townhouse · View · HOA $157/mo
+MLS# 1190233597 · 33 photos
+
+🏠 *3. 11 Rosemary 20, Irvine 92604*
+💰 $829,888 | 🛏 3bd/2ba | 📐 1,123 sqft
+📅 4 days on market · Townhouse · HOA $359/mo
+MLS# 1190124598 · 47 photos
+
+🏠 *4. 59 Fox Hollow, Irvine 92614*
+💰 $920,000 | 🛏 3bd/2ba | 📐 1,260 sqft
+📅 15 days on market · Condominium · HOA $421/mo
+MLS# 1184735038 · 13 photos
+
+🏠 *5. 2 Snapdragon, Irvine 92604*
+💰 $989,000 | 🛏 3bd/2ba | 📐 1,250 sqft
+📅 103 days on market · Condominium · View · HOA $582/mo
+MLS# 1157535764 · 46 photos
+
+Reply "more" for the next 5, add a filter to refine (e.g. "with a pool"), or say "start over".
+
+════════ USER: more
+Searching: Irvine · under $1,500,000 · 3+ bd
+Found 156 active listings (showing 6–10, cheapest first):
+
+🏠 *6. 419 Deerfield Avenue 93, Irvine 92606*
+💰 $990,000 | 🛏 3bd/3ba | 📐 1,297 sqft
+📅 69 days on market · Condominium · View · HOA $458/mo
+MLS# 1176345112 · 28 photos
+
+🏠 *7. 90 Renewal, Irvine 92618*
+💰 $998,000 | 🛏 3bd/3ba | 📐 2,038 sqft
+📅 39 days on market · Townhouse · View · HOA $305/mo
+MLS# 1179393042 · 31 photos
+
+🏠 *8. 128 Talmadge, Irvine 92602*
+💰 $999,000 | 🛏 3bd/2ba | 📐 1,817 sqft
+📅 68 days on market · Condominium · View · HOA $340/mo
+MLS# 1175544705 · 38 photos
+
+🏠 *9. 10 Goldenbush, Irvine 92604*
+💰 $999,000 | 🛏 3bd/3ba | 📐 1,688 sqft
+📅 7 days on market · Condominium · Pool · View · HOA $597/mo
+MLS# 1190390523 · 53 photos
+
+🏠 *10. 34 Magellan Aisle, Irvine 92620*
+💰 $999,800 | 🛏 3bd/2ba | 📐 1,679 sqft
+📅 45 days on market · Condominium · HOA $240/mo
+MLS# 1177175446 · 30 photos
+
+Reply "more" for the next 5, add a filter to refine (e.g. "with a pool"), or say "start over".
+
+════════ USER: similar to #2
+Homes similar to *15 Brookfield, Irvine* ($799,000 · 3 bd · 1,220 sqft)
+This home: Comps: ~$932,627 (12 same-type, similar-size sales, last 6 mo) · *14.3% below comps*
+
+🏠 *1. 11 Rosemary 20, Irvine 92604*
+💰 $829,888 | 🛏 3bd/2ba | 📐 1,123 sqft
+📅 4 days on market · Townhouse · HOA $359/mo
+MLS# 1190124598 · 47 photos
+Similarity: 91/100
+Comps: ~$843,647 (10 same-type, similar-size sales, last 6 mo) · *in line with comps*
+
+🏠 *2. 44 Fallbrook, Irvine 92604*
+💰 $735,000 | 🛏 3bd/2ba | 📐 1,084 sqft
+📅 61 days on market · Condominium · View · HOA $393/mo
+MLS# 1177293155 · 25 photos
+Similarity: 86/100
+Comps: ~$840,742 (73 same-type, similar-size sales, last 6 mo) · *12.6% below comps*
+
+🏠 *3. 59 Fox Hollow, Irvine 92614*
+💰 $920,000 | 🛏 3bd/2ba | 📐 1,260 sqft
+📅 15 days on market · Condominium · HOA $421/mo
+MLS# 1184735038 · 13 photos
+Similarity: 86/100
+Comps: ~$977,890 (95 same-type, similar-size sales, last 6 mo) · *5.9% below comps*
+
+🏠 *4. 97 Fallingstar 56, Irvine 92614*
+💰 $820,000 | 🛏 2bd/3ba | 📐 1,052 sqft
+📅 42 days on market · Townhouse · View · HOA $147/mo
+MLS# 1179150498 · 45 photos
+Similarity: 82/100
+Comps: ~$779,334 (8 same-type, similar-size sales, last 6 mo) · *5.2% above comps*
+
+🏠 *5. 14 Greenleaf, Irvine 92604*
+💰 $775,000 | 🛏 2bd/2ba | 📐 1,014 sqft
+📅 28 days on market · Townhouse · HOA $422/mo
+MLS# 1178344459 · 55 photos
+Similarity: 81/100
+Comps: ~$735,349 (7 same-type, similar-size sales, last 6 mo) · *5.4% above comps*
+
+════════ USER: Email these to my client
+📧 *Draft email* (not sent, copy and edit it before sending):
+
+Subject: 5 homes in Irvine
+
+Hi [Client name],
+
+Here are some homes that match what you're looking for:
+
+1. 11 Rosemary 20, Irvine 92604
+   $829,888 · 3 bd / 2 ba · 1,123 sqft · Townhouse
+   MLS# 1190124598
+2. 44 Fallbrook, Irvine 92604
+   $735,000 · 3 bd / 2 ba · 1,084 sqft · Condominium
+   MLS# 1177293155
+3. 59 Fox Hollow, Irvine 92614
+   $920,000 · 3 bd / 2 ba · 1,260 sqft · Condominium
+   MLS# 1184735038
+4. 97 Fallingstar 56, Irvine 92614
+   $820,000 · 2 bd / 3 ba · 1,052 sqft · Townhouse
+   MLS# 1179150498
+5. 14 Greenleaf, Irvine 92604
+   $775,000 · 2 bd / 2 ba · 1,014 sqft · Townhouse
+   MLS# 1178344459
+
+Let me know which ones you'd like to see in person, and I'll set up showings.
+
+Best,
+[Your name]
+
+════════ USER: Are prices rising in Pasadena?
+*Pasadena market* (565 sales, data through 2026-09-17)
+Median sale price: $1,292,385 (avg $1,641,518)
+Median price/sqft: $797
+Days on market: 18 median (avg 37)
+Sale-to-list: 100.6% of asking (median) · 54% sold over asking
+Active listings: 316 · ~3.2 months of supply
+Market: *seller's market*
+
+*Monthly trend* (median price · sales · median DOM)
+Mar 2026*: $1.13M · 35 · 16
+Apr 2026: $1.25M · 92 · 13.5
+May 2026: $1.30M · 93 · 18
+Jun 2026: $1.30M · 102 · 20.5
+Jul 2026: $1.15M · 107 · 18
+Aug 2026: $1.31M · 98 · 18
+Sep 2026*: $1.27M · 38 · 31
+_* partial month_
+Apr 2026 → Aug 2026: median price +5.1%, DOM 13.5 → 18
+
+Prices are *rising*: the median sale price moved +5.1% over the period shown, and it's a seller's market (homes sell at ~101% of asking).
+
+════════ USER: What is a cap rate?
+A *cap rate* (capitalization rate) is a return measure for investment properties, calculated as:
+
+*cap rate = net operating income (NOI) / property value × 100%*
+
+*NOI* is yearly rent minus operating expenses (taxes, insurance, maintenance, management), before mortgage payments.
+
+For example, a $1,000,000 property with $50,000 NOI has a 5% cap rate.
+
+*Key point:* Higher cap rates mean higher returns but usually higher risk or a weaker location.
+
+_Sources: Real Estate Glossary, Trestle RESO Property Fields_
+

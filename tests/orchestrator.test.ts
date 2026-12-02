@@ -83,7 +83,9 @@ test("handbook example: search + market run together and are merged", async () =
   // "affordable" becomes a price cap at Pasadena's median sale price
   const cap = Number(text.match(/Searching: Pasadena · under \$([\d,]+)/)![1].replace(/,/g, ""));
   assert.match(text, new RegExp(`median sale price \\(\\$${cap.toLocaleString("en-US")}\\)`));
-  for (const m of text.matchAll(/^\$([\d,]+) · /gm)) assert.ok(Number(m[1].replace(/,/g, "")) <= cap);
+  const prices = [...text.matchAll(/^💰 \$([\d,]+) \| /gm)].map((m) => Number(m[1].replace(/,/g, "")));
+  assert.equal(prices.length, 5, "five listing cards");
+  for (const p of prices) assert.ok(p <= cap);
   // and the market half answers the question
   assert.match(text, /Prices are \*(rising|falling|about flat)\*/);
   // results are numbered, so a follow-up can point at one
@@ -217,4 +219,21 @@ test("small talk mid-search gets the help reply, not the search again", async ()
   await orchestrate("Find 3 bed condos in Tustin under 1M", u);
   assert.equal((await orchestrate("hi", u)).route.intent, "unknown");
   assert.match((await orchestrate("more", u)).text, /showing 6–10/);
+});
+
+test("a greeting while a search question is pending gets the help reply", async () => {
+  const u = "greet-pending";
+  assert.match((await orchestrate("3 bed homes in Irvine under 1.5M", u)).text, /condo, townhome, or single family/);
+  assert.equal((await orchestrate("hi", u)).route.intent, "unknown");
+  assert.match((await orchestrate("any", u)).text, /Found \d+ active listings/);
+});
+
+test("'#2' still works after paging with 'more'", async () => {
+  const u = "paging-ref";
+  await orchestrate("3 bed condos in Tustin under 1M", u);
+  const second = getSession(u).lastShown!.find((s) => s.n === 2)!;
+  assert.match((await orchestrate("more", u)).text, /showing 6–10/);
+  assert.deepEqual(getSession(u).lastShown!.map((s) => s.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(getSession(u).lastShown!.find((s) => s.n === 2)!.listingId, second.listingId);
+  assert.match((await orchestrate("similar to #2", u)).text, /^Homes similar to \*/);
 });
