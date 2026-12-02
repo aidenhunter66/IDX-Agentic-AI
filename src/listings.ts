@@ -128,3 +128,15 @@ export async function getSoldComps(city: string, months = 12) {
   `;
   return query<SoldRow>(sql, [city, months]);
 }
+
+// Listings by MLS system ID (L_ListingID), in the same order as `listingIds`.
+// Used to re-load the numbered results a user was last shown.
+export async function getListingsByListingIds(listingIds: string[]) {
+  if (listingIds.length === 0) return [];
+  const rows = await query<ListingRow>(
+    `SELECT ${LISTING_COLUMNS} FROM rets_property WHERE L_ListingID IN (${listingIds.map(() => "?").join(", ")})`,
+    listingIds
+  );
+  const byId = new Map(rows.map((r) => [r.L_ListingID, r]));
+  return listingIds.map((id) => byId.get(id)).filter((r) => r != null);
+}

@@ -1,6 +1,6 @@
 import { embedQuery, loadIndex, topK } from "../../src/embeddings.ts";
 import { activeListingIds, getListingsByIds } from "../../src/listings.ts";
-import { parsePropertyQuery } from "../property-search/parser.ts";
+import { parsePropertyQuery, type PropertyFilters } from "../property-search/parser.ts";
 import { describeFilters } from "../../src/conversation.ts";
 import { listingCard } from "../../src/format.ts";
 import { closePool } from "../../src/db.ts";
@@ -11,11 +11,11 @@ const TOP_K = 5;
 // Ranks listings by meaning. Hard requirements the parser understands (city,
 // max price, beds, pool, ...) are applied first as SQL filters, so "craftsman
 // in Pasadena under 1.5M" only ranks Pasadena listings under $1.5M.
-export async function semanticSearch(text: string, k = TOP_K) {
+export async function semanticSearch(text: string, k = TOP_K, extra: Partial<PropertyFilters> = {}) {
   const index = loadIndex();
   if (!index) throw new Error("No embeddings index yet. Run: node build-index.ts");
 
-  const filters = await parsePropertyQuery(text);
+  const filters = { ...(await parsePropertyQuery(text)), ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v != null)) };
   // rets_property only has Residential listings, so the parser's "land" type can
   // never match; here "lots of land" is a description, not a type filter.
   if (filters.type === "UnimprovedLand") filters.type = null;

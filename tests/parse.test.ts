@@ -70,3 +70,9 @@ test("no pool mentioned -> null", async () => {
   const result = await parsePropertyQuery("6 bedroom 4 bath in Hollywood under 100M");
   assert.equal(result.pool, null);
 });
+
+test("city stops at 'and' / 'for' / 'that' / 'near' (two requests in one message)", async () => {
+  assert.equal((await parsePropertyQuery("Find me affordable homes in Pasadena and tell me whether prices are rising.")).city, "Pasadena");
+  assert.equal((await parsePropertyQuery("condos in Newport Beach for my parents")).city, "Newport Beach");
+  assert.equal((await parsePropertyQuery("homes in Irvine that have a pool")).city, "Irvine");
+});

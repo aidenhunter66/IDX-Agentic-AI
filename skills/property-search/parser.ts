@@ -11,7 +11,7 @@ export type PropertyFilters = {
 
 export async function parsePropertyQuery(query: string): Promise<PropertyFilters> {
  // \b so words ending in "in" don't count; punctuation ends the city ("homes in Irvine.").
- const cityMatch = query.match(/\bin ([A-Za-z\s]+?)(?:\s+under|\s+with|\s+at|\s*[,.?!]|$)/i);
+ const cityMatch = query.match(/\bin ([A-Za-z\s]+?)(?:\s+under|\s+with|\s+at|\s+and\b|\s+for\b|\s+that\b|\s+near\b|\s*[,.?!]|$)/i);
  // Unit may follow a space and be spelled out: "1.5M", "1.5 M", "2 mil", "900k".
  const priceMatch = query.match(/under \$?([\d,.]+)\s*(million|mil|k|m)?\b/i);
  const bedsMatch = query.match(/(\d+)[\s-]*(bed|beds|bedroom|bedrooms)/i);

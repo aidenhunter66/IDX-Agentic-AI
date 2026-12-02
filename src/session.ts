@@ -18,6 +18,9 @@ export interface UserSession {
   conversationStep: number;
   asked: string[];      // follow-up questions already asked, so each is asked once
   pending?: string;     // field the last reply was asking about, if any
+  pendingAgent?: string; // orchestrator agent that asked the user something (e.g. market asked "which city?")
+  lastArea?: string;     // city/ZIP of the last market answer, for "how about condos?" follow-ups
+  lastAgent?: string;    // agent that answered last, for "what about condos?" follow-ups
   page: number;         // results page last shown
   updatedAt: number;
 }

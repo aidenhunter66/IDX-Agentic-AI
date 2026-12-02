@@ -129,3 +129,14 @@ export async function handleTurn(userId: string, message: string): Promise<strin
 
   return showResults(userId, session, 1);
 }
+
+// Starts a fresh search with these filters and shows results right away, with
+// no follow-up questions. The orchestrator uses this when a search is one part
+// of a bigger request ("homes in Pasadena and are prices rising?"). Later
+// follow-ups ("more", "with a pool") keep refining it through handleTurn.
+export async function searchNow(userId: string, filters: Partial<PropertyFilters>): Promise<string> {
+  clearSession(userId);
+  const set = Object.fromEntries(Object.entries(filters).filter(([, v]) => v != null));
+  const session = { ...getSession(userId), ...set, asked: QUESTIONS.map((q) => q.field) };
+  return showResults(userId, session, 1);
+}

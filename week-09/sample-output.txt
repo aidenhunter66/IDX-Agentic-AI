@@ -1,0 +1,319 @@
+════════ USER: Find me affordable homes in Pasadena and tell me whether prices are rising.
+[route] mixed -> search + market (by rules)
+🏠 *Listings*
+Searching: Pasadena · under $1,292,385
+_"Affordable" = under Pasadena's median sale price ($1,292,385)._
+Found 187 active listings (showing 1–5, cheapest first):
+
+*1. 1115 Cordova Street 123, Pasadena 91106*
+$369,900 · 0 bd / 1 ba · 481 sqft
+Condominium · View · HOA $425/mo
+MLS# 1188109625 · 26 photos
+
+*2. 972 E California 307, Pasadena 91106*
+$385,000 · 0 bd / 1 ba · 555 sqft
+Studio · View · HOA $550/mo
+MLS# 1168862077 · 28 photos
+
+*3. 2386 E Del Mar Boulevard 112, Pasadena 91107*
+$415,000 · 1 bd / 1 ba · 885 sqft
+Condominium · HOA $650/mo
+MLS# 1182529166 · 10 photos
+
+*4. 1015 N Michillinda Avenue 304, Pasadena 91107*
+$430,000 · 1 bd / 1 ba · 669 sqft
+Condominium · View · HOA $487/mo
+MLS# 1177038479 · 38 photos
+
+*5. 430 N Holliston 210, Pasadena 91106*
+$450,000 · 2 bd / 2 ba · 855 sqft
+Condominium · View · HOA $510/mo
+MLS# 1177935137 · 26 photos
+
+Reply "more" for the next 5, add a filter to refine (e.g. "with a pool"), or say "start over".
+
+━━━━━━━━━━
+
+📊 *Market*
+*Pasadena market* (565 sales, data through 2026-09-17)
+Median sale price: $1,292,385 (avg $1,641,518)
+Median price/sqft: $797
+Days on market: 18 median (avg 37)
+Sale-to-list: 100.6% of asking (median) · 54% sold over asking
+Active listings: 316 · ~3.2 months of supply
+Market: *seller's market*
+
+*Monthly trend* (median price · sales · median DOM)
+Mar 2026*: $1.13M · 35 · 16
+Apr 2026: $1.25M · 92 · 13.5
+May 2026: $1.30M · 93 · 18
+Jun 2026: $1.30M · 102 · 20.5
+Jul 2026: $1.15M · 107 · 18
+Aug 2026: $1.31M · 98 · 18
+Sep 2026*: $1.27M · 38 · 31
+_* partial month_
+Apr 2026 → Aug 2026: median price +5.1%, DOM 13.5 → 18
+
+Prices are *rising*: the median sale price moved +5.1% over the period shown, and it's a seller's market (homes sell at ~101% of asking).
+
+════════ USER: similar to #2
+[route] recommend -> recommend (by rules)
+Homes similar to *972 E California 307, Pasadena* ($385,000 · 0 bd · 555 sqft)
+This home: Comps: ~$573,889 (5 similar-size sales, last 6 mo) · *32.9% below comps*
+
+*1. 1115 Cordova Street 123, Pasadena 91106*
+$369,900 · 0 bd / 1 ba · 481 sqft
+Condominium · View · HOA $425/mo
+MLS# 1188109625 · 26 photos
+Similarity: 92/100
+Comps: ~$541,385 (2 similar-size sales, last 6 mo, few comps) · *31.7% below comps*
+
+*2. 137 S Wilson Avenue 106, Pasadena 91106*
+$599,000 · 0 bd / 1 ba · 678 sqft
+Condominium · HOA $473/mo
+MLS# 1183764192 · 26 photos
+Similarity: 75/100
+Comps: ~$489,236 (14 same-type, similar-size sales, last 6 mo) · *22.4% above comps*
+
+*3. 1015 N Michillinda Avenue 304, Pasadena 91107*
+$430,000 · 1 bd / 1 ba · 669 sqft
+Condominium · View · HOA $487/mo
+MLS# 1177038479 · 38 photos
+Similarity: 75/100
+Comps: ~$482,741 (14 same-type, similar-size sales, last 6 mo) · *10.9% below comps*
+
+*4. 100 S Alameda Street 419, Los Angeles 90012*
+$398,000 · 0 bd / 1 ba · 519 sqft
+Condominium · View · HOA $648/mo
+MLS# 1157111089 · 30 photos
+Similarity: 72/100
+Comps: ~$337,565 (15 same-type, similar-size sales, last 6 mo) · *17.9% above comps*
+
+*5. 239 S Barrington Avenue F8, Los Angeles 90049*
+$389,000 · 0 bd / 1 ba · 340 sqft
+Condominium · View · HOA $266/mo
+MLS# 1156998535 · 23 photos
+Similarity: 72/100
+Comps: ~$241,782 (2 similar-size sales, last 6 mo, few comps) · *60.9% above comps*
+
+════════ USER: Email these to my client
+[route] email -> email (by rules)
+📧 *Draft email* (not sent, copy and edit it before sending):
+
+Subject: 5 homes for you
+
+Hi [Client name],
+
+Here are some homes that match what you're looking for:
+
+1. 1115 Cordova Street 123, Pasadena 91106
+   $369,900 · 0 bd / 1 ba · 481 sqft · Condominium
+   MLS# 1188109625
+2. 137 S Wilson Avenue 106, Pasadena 91106
+   $599,000 · 0 bd / 1 ba · 678 sqft · Condominium
+   MLS# 1183764192
+3. 1015 N Michillinda Avenue 304, Pasadena 91107
+   $430,000 · 1 bd / 1 ba · 669 sqft · Condominium
+   MLS# 1177038479
+4. 100 S Alameda Street 419, Los Angeles 90012
+   $398,000 · 0 bd / 1 ba · 519 sqft · Condominium
+   MLS# 1157111089
+5. 239 S Barrington Avenue F8, Los Angeles 90049
+   $389,000 · 0 bd / 1 ba · 340 sqft · Condominium
+   MLS# 1156998535
+
+Let me know which ones you'd like to see in person, and I'll set up showings.
+
+Best,
+[Your name]
+
+════════ USER: Is Irvine or Tustin cheaper?
+[route] market -> market (by rules)
+*Irvine*: $1,494,444 median · $789/sqft · 24 DOM · 98.1% of asking · 1,102 sales · balanced
+*Tustin*: $1,220,000 median · $673/sqft · 15 DOM · 99.9% of asking · 245 sales · seller's
+
+════════ USER: how's the market looking?
+[route] market -> market (by rules)
+*Pasadena market* (565 sales, data through 2026-09-17)
+Median sale price: $1,292,385 (avg $1,641,518)
+Median price/sqft: $797
+Days on market: 18 median (avg 37)
+Sale-to-list: 100.6% of asking (median) · 54% sold over asking
+Active listings: 316 · ~3.2 months of supply
+Market: *seller's market*
+
+*Monthly trend* (median price · sales · median DOM)
+Mar 2026*: $1.13M · 35 · 16
+Apr 2026: $1.25M · 92 · 13.5
+May 2026: $1.30M · 93 · 18
+Jun 2026: $1.30M · 102 · 20.5
+Jul 2026: $1.15M · 107 · 18
+Aug 2026: $1.31M · 98 · 18
+Sep 2026*: $1.27M · 38 · 31
+_* partial month_
+Apr 2026 → Aug 2026: median price +5.1%, DOM 13.5 → 18
+
+Prices are *rising*: the median sale price moved +5.1% over the period shown, and it's a seller's market (homes sell at ~101% of asking).
+
+════════ USER: irvine
+[route] market -> market (by follow-up)
+*Irvine market* (1,102 sales, data through 2026-09-17)
+Median sale price: $1,494,444 (avg $1,743,563)
+Median price/sqft: $789
+Days on market: 24 median (avg 40)
+Sale-to-list: 98.1% of asking (median) · 17% sold over asking
+Active listings: 723 · ~4.0 months of supply
+Market: *balanced market*
+
+*Monthly trend* (median price · sales · median DOM)
+Mar 2026*: $1.53M · 96 · 15
+Apr 2026: $1.50M · 179 · 19
+May 2026: $1.51M · 165 · 19
+Jun 2026: $1.63M · 190 · 25
+Jul 2026: $1.38M · 195 · 34
+Aug 2026: $1.52M · 174 · 25
+Sep 2026*: $1.47M · 103 · 39
+_* partial month_
+Apr 2026 → Aug 2026: median price +1.3%, DOM 19 → 25
+
+Prices are *about flat*: the median sale price moved +1.3% over the period shown, and it's a balanced market (homes sell at ~98% of asking).
+
+════════ USER: what about condos?
+[route] market -> market (by follow-up)
+*Irvine Condominium market* (564 sales, data through 2026-09-17)
+Median sale price: $1,250,000 (avg $1,290,373)
+Median price/sqft: $748
+Days on market: 26.5 median (avg 42)
+Sale-to-list: 98.2% of asking (median) · 14% sold over asking
+Active listings: 363 · ~4.1 months of supply
+Market: *balanced market*
+
+*Monthly trend* (median price · sales · median DOM)
+Mar 2026*: $1.42M · 56 · 15.5
+Apr 2026: $1.21M · 91 · 20
+May 2026: $1.30M · 81 · 24
+Jun 2026: $1.24M · 96 · 27
+Jul 2026: $1.16M · 96 · 42
+Aug 2026: $1.22M · 83 · 26
+Sep 2026*: $1.27M · 61 · 38
+_* partial month_
+Apr 2026 → Aug 2026: median price +1.2%, DOM 20 → 26
+
+Prices are *about flat*: the median sale price moved +1.2% over the period shown, and it's a balanced market (homes sell at ~98% of asking).
+
+════════ USER: What does DOM mean?
+[route] knowledge -> knowledge (by rules)
+*DOM* stands for **Days on Market** — the number of days a property has been listed for sale. It's typically counted from when the listing goes live until the seller accepts an offer (and the home goes under contract), or until today if still active.
+
+Low DOM = homes selling quickly (hot market)
+High DOM = homes sitting longer
+
+_Sources: Real Estate Glossary_
+
+════════ USER: What is a cap rate and how is the market in Irvine?
+[route] mixed -> market + knowledge (by rules)
+📊 *Market*
+*Irvine market* (1,102 sales, data through 2026-09-17)
+Median sale price: $1,494,444 (avg $1,743,563)
+Median price/sqft: $789
+Days on market: 24 median (avg 40)
+Sale-to-list: 98.1% of asking (median) · 17% sold over asking
+Active listings: 723 · ~4.0 months of supply
+Market: *balanced market*
+
+*Monthly trend* (median price · sales · median DOM)
+Mar 2026*: $1.53M · 96 · 15
+Apr 2026: $1.50M · 179 · 19
+May 2026: $1.51M · 165 · 19
+Jun 2026: $1.63M · 190 · 25
+Jul 2026: $1.38M · 195 · 34
+Aug 2026: $1.52M · 174 · 25
+Sep 2026*: $1.47M · 103 · 39
+_* partial month_
+Apr 2026 → Aug 2026: median price +1.3%, DOM 19 → 25
+
+Prices are *about flat*: the median sale price moved +1.3% over the period shown, and it's a balanced market (homes sell at ~98% of asking).
+
+━━━━━━━━━━
+
+📚 *Answer*
+A **cap rate** (capitalization rate) is a return measure for investment properties, calculated as:
+
+**cap rate = net operating income (NOI) / property value × 100%**
+
+*NOI* is yearly rent minus operating expenses (taxes, insurance, maintenance, management), before mortgage payments.
+
+For example, a $1,000,000 property with $50,000 NOI has a 5% cap rate.
+
+**Key point:** Higher cap rates mean higher returns but usually higher risk or a weaker location.
+
+_Sources: Real Estate Glossary, Trestle RESO Property Fields_
+
+════════ USER: Find 3 bed condos in Tustin and email my client a summary
+[route] mixed -> search + email (by rules)
+🏠 *Listings*
+Searching: Tustin · 3+ bd · Condominium
+Found 20 active listings (showing 1–5, cheapest first):
+
+*1. 15512 Williams A85, Tustin 92780*
+$669,900 · 3 bd / 3 ba · 1,540 sqft
+Condominium · HOA $399/mo
+MLS# 1178721108 · 51 photos
+
+*2. 14647 Red Hill Avenue, Tustin 92780*
+$739,900 · 3 bd / 3 ba · 1,232 sqft
+Condominium · View · HOA $390/mo
+MLS# 1189225330 · 27 photos
+
+*3. 15732 S B A, Tustin 92780*
+$789,900 · 3 bd / 2 ba · 1,393 sqft
+Condominium · HOA $355/mo
+MLS# 1176084182 · 33 photos
+
+*4. 14930 Trovita Court, Tustin 92780*
+$899,000 · 3 bd / 3 ba · 1,312 sqft
+Condominium · HOA $165/mo
+MLS# 1190201258 · 25 photos
+
+*5. 251 Gallery, Tustin 92782*
+$899,900 · 3 bd / 3 ba · 1,307 sqft
+Condominium · HOA $509/mo
+MLS# 1182462376 · 18 photos
+
+Reply "more" for the next 5, add a filter to refine (e.g. "with a pool"), or say "start over".
+
+━━━━━━━━━━
+
+📧 *Draft email* (not sent, copy and edit it before sending):
+
+Subject: 5 homes in Tustin
+
+Hi [Client name],
+
+Here are some homes that match what you're looking for:
+
+1. 15512 Williams A85, Tustin 92780
+   $669,900 · 3 bd / 3 ba · 1,540 sqft · Condominium
+   MLS# 1178721108
+2. 14647 Red Hill Avenue, Tustin 92780
+   $739,900 · 3 bd / 3 ba · 1,232 sqft · Condominium
+   MLS# 1189225330
+3. 15732 S B A, Tustin 92780
+   $789,900 · 3 bd / 2 ba · 1,393 sqft · Condominium
+   MLS# 1176084182
+4. 14930 Trovita Court, Tustin 92780
+   $899,000 · 3 bd / 3 ba · 1,312 sqft · Condominium
+   MLS# 1190201258
+5. 251 Gallery, Tustin 92782
+   $899,900 · 3 bd / 3 ba · 1,307 sqft · Condominium
+   MLS# 1182462376
+
+Let me know which ones you'd like to see in person, and I'll set up showings.
+
+Best,
+[Your name]
+
+════════ USER: hi
+[route] unknown -> none (by none)
+I can help you find homes, check a city's market, find homes similar to one you like, explain real estate terms, or draft an email. For example: "3 bed homes in Irvine under 1.5M" or "Are prices rising in Pasadena?"
+

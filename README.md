@@ -23,6 +23,7 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 3. Copy `.env.example` to `~/.openclaw/.env` and fill in the values. `OPENAI_EMBEDDINGS_KEY` is a direct OpenAI key (`sk-...`), separate from the UCSB AI Commons gateway key, because the gateway has no embeddings model.
 4. Build the embeddings index once (~$0.50): `node skills/semantic-search/build-index.ts`. Vectors are saved to `data/` (gitignored).
 5. Build the RAG knowledge index (seconds, under $0.01): `node skills/knowledge/build-knowledge.ts`. Regenerates `knowledge/schema.md` and `knowledge/market-summaries.md` and downloads the Trestle RESO field docs into `data/`.
+6. Make the Week 9 orchestrator the single entry point: in `~/.openclaw/openclaw.json` set `agents.entries.main.skills` to `["orchestrator"]`. The other skill folders stay as standalone CLIs that the orchestrator reuses.
 
 ## Progress
 - [x] Week 0: Environment setup ([proof: WhatsApp round-trip](week-0/week0-agentic-ai.png))
