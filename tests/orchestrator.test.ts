@@ -9,8 +9,10 @@ import path from "node:path";
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "idx-orch-"));
 process.env.IDX_SESSIONS_FILE = path.join(tmpDir, "sessions.json");
+process.env.IDX_EMAIL_FILE = path.join(tmpDir, "email.json");
+process.env.IDX_EMAIL_LOG = path.join(tmpDir, "email-log.jsonl");
 
-const { classifyIntent, orchestrate, findCities, draftEmail, formatCombinedResponse, knowledgePart, marketTakeaway } =
+const { classifyIntent, orchestrate, findCities, formatCombinedResponse, knowledgePart, marketTakeaway } =
   await import("../src/orchestrator.ts");
 const { getSession } = await import("../src/session.ts");
 const { closePool } = await import("../src/db.ts");
@@ -154,7 +156,7 @@ test("email: drafts from the last results, plain text, nothing sent", async () =
   const { text } = await orchestrate("Email these to my client", u);
   assert.match(text, /Draft email\* \(not sent/);
   assert.match(text, /Subject: 5 homes in Tustin/);
-  const body = text.split("\n\n").slice(1).join("\n\n");
+  const body = text.slice(text.indexOf("Subject:"), text.indexOf("━━━"));
   assert.doesNotMatch(body, /\*/, "no WhatsApp bold in the email body");
 });
 
@@ -185,19 +187,6 @@ test("marketTakeaway: rising / falling / flat from the trend", () => {
   assert.match(marketTakeaway(base)!, /^Prices are \*rising\*.*seller's market \(homes sell at ~101% of asking\)/);
   assert.match(marketTakeaway({ ...base, trendChange: { ...base.trendChange, pricePct: -4 } })!, /\*falling\*/);
   assert.match(marketTakeaway({ ...base, trendChange: { ...base.trendChange, pricePct: 1 } })!, /\*about flat\*/);
-});
-
-test("draftEmail: subject, listings, market snapshot, placeholders", () => {
-  const listing = { L_Address: "1 Main St", L_City: "Irvine", L_Zip: "92618", price: 900000, beds: 3, baths: "2.5",
-    sqft: 1500, type: "Townhouse", L_DisplayId: "123" } as any;
-  const stats = { area: "Irvine", sales: 1000, dataThrough: "2026-09-17", medianPrice: 1_500_000, medianPpsf: 800,
-    medianDom: 24, saleToListPct: 98.1, market: "balanced", trendChange: null } as any;
-  const email = draftEmail([listing], stats);
-  assert.match(email, /^Subject: 1 home in Irvine \+ market update\n\nHi \[Client name\],/);
-  assert.match(email, /1\. 1 Main St, Irvine 92618\n   \$900,000 · 3 bd \/ 2\.5 ba · 1,500 sqft · Townhouse\n   MLS# 123/);
-  assert.match(email, /Median sale price: \$1,500,000/);
-  assert.match(email, /\[Your name\]$/);
-  assert.match(draftEmail([], stats), /^Subject: Irvine market update/);
 });
 
 test("a bare city continues the last topic: market answers it, search refines with it", async () => {

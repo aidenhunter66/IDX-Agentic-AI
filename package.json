@@ -23,7 +23,8 @@
   },
   "homepage": "https://github.com/aidenhunter66/IDX-Agentic-AI#readme",
   "dependencies": {
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.6.3"
   },
   "devDependencies": {
     "@types/node": "^26.6.5"

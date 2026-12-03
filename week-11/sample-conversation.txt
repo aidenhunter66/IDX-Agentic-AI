@@ -1,0 +1,225 @@
+Week 11 sample conversation through onWhatsAppMessage (the Week 10 plugin's handler).
+EMAIL_DRY_RUN=1: "sent" emails are built by nodemailer and saved as .eml files instead of delivered.
+
+👤 3 bed homes in Irvine under 1.5M
+
+🤖 Any preference — condo, townhome, or single family? (or say "any")
+
+────────────────────
+
+👤 any
+
+🤖 Searching: Irvine · under $1,500,000 · 3+ bd
+Found 156 active listings (showing 1–5, cheapest first):
+
+🏠 *1. 44 Fallbrook, Irvine 92604*
+💰 $735,000 | 🛏 3bd/2ba | 📐 1,084 sqft
+📅 61 days on market · Condominium · View · HOA $393/mo
+MLS# 1177293155 · 25 photos
+
+🏠 *2. 15 Brookfield, Irvine 92604*
+💰 $799,000 | 🛏 3bd/2ba | 📐 1,220 sqft
+📅 4 days on market · Townhouse · View · HOA $157/mo
+MLS# 1190233597 · 33 photos
+
+🏠 *3. 11 Rosemary 20, Irvine 92604*
+💰 $829,888 | 🛏 3bd/2ba | 📐 1,123 sqft
+📅 4 days on market · Townhouse · HOA $359/mo
+MLS# 1190124598 · 47 photos
+
+🏠 *4. 59 Fox Hollow, Irvine 92614*
+💰 $920,000 | 🛏 3bd/2ba | 📐 1,260 sqft
+📅 15 days on market · Condominium · HOA $421/mo
+MLS# 1184735038 · 13 photos
+
+🏠 *5. 2 Snapdragon, Irvine 92604*
+💰 $989,000 | 🛏 3bd/2ba | 📐 1,250 sqft
+📅 103 days on market · Condominium · View · HOA $582/mo
+MLS# 1157535764 · 46 photos
+
+Reply "more" for the next 5, add a filter to refine (e.g. "with a pool"), or say "start over".
+
+────────────────────
+
+👤 email #2 to my client
+
+🤖 📧 *Draft email* (not sent, waiting for your approval)
+To: _not set yet_
+Subject: 15 Brookfield, Irvine: $799,000
+
+Hi,
+
+Here's a home I think you'll like, with a check against recent comparable sales:
+
+1. 15 Brookfield, Irvine 92604
+   $799,000 · 3 bd / 2 ba · 1,220 sqft · Townhouse
+   Comps: ~$932,627 (12 same-type, similar-size sales, last 6 mo) · 14.3% below comps
+   MLS# 1190233597 · 4 days on market
+
+Let me know if you'd like to see it in person.
+
+Best regards,
+Your real estate agent
+
+--
+Based on MLS listing and recorded sales data. Prices and availability can change, so please confirm details before acting on them.
+
+━━━━━━━━━━
+Reply with your client's email address to address it (one address). Nothing is sent until you reply *send*.
+_Drafts expire after 30 minutes._
+
+────────────────────
+
+👤 ok
+
+🤖 Reply with your client's email address first, then *send*. Nothing has been sent.
+
+────────────────────
+
+👤 client@example.com
+
+🤖 📧 Recipient set: *client@example.com*
+Subject: 15 Brookfield, Irvine: $799,000
+
+Reply *send* to send it, or *cancel* to discard it. Nothing has been sent.
+
+────────────────────
+
+👤 send
+
+🤖 ✅ *Email sent* to client@example.com
+Subject: 15 Brookfield, Irvine: $799,000
+_(Dry run: the message was saved to the outbox folder, not delivered.)_
+
+────────────────────
+
+👤 save this search
+
+🤖 🔔 *Search saved:* Irvine · under $1,500,000 · 3+ bd
+Say *listing alert* any time to draft an email of new listings that match. Alerts are never sent on their own: each one waits for your *send*.
+
+────────────────────
+
+👤 listing alert
+
+🤖 📧 *Draft email* (not sent, waiting for your approval)
+To: _not set yet_
+Subject: 7 new listings: Irvine · under $1,500,000 · 3+ bd
+
+Hi,
+
+7 new listings match your search (Irvine · under $1,500,000 · 3+ bd), listed in the 7 days up to 2026-09-18:
+
+1. 56 Bay Laurel, Irvine 92620
+   $1,350,000 · 4 bd / 3 ba · 1,523 sqft · Condominium
+   Comps: ~$1,188,196 (106 same-type, similar-size sales, last 6 mo) · 13.6% above comps
+   MLS# 1190972396 · 0 days on market
+
+2. 108 Tribeca, Irvine 92612
+   $1,350,000 · 3 bd / 3 ba · 1,967 sqft · Condominium
+   Comps: ~$1,470,935 (141 same-type, similar-size sales, last 6 mo) · 8.2% below comps
+   MLS# 1191059308 · 0 days on market
+
+3. 14691 Oak Ave, Irvine 92606
+   $1,480,000 · 6 bd / 3 ba · 2,310 sqft · Single Family Residence
+   Comps: ~$2,010,443 (118 same-type, similar-size sales, last 6 mo) · 26.4% below comps
+   MLS# 1190828103 · 0 days on market
+
+4. 102 Painted Trellis, Irvine 92620
+   $1,288,000 · 3 bd / 4 ba · 1,658 sqft · Condominium
+   Comps: ~$1,310,161 (122 same-type, similar-size sales, last 6 mo) · in line with comps
+   MLS# 1190747653 · 1 days on market
+
+5. 85 Thornhurst, Irvine 92620
+   $1,498,800 · 3 bd / 3 ba · 1,614 sqft · Condominium
+   Comps: ~$1,276,427 (118 same-type, similar-size sales, last 6 mo) · 17.4% above comps
+   MLS# 1189969996 · 3 days on market
+
+6. 14541 Countrywood, Irvine 92604
+   $1,200,000 · 3 bd / 2 ba · 1,316 sqft · Single Family Residence
+   Comps: ~$1,233,673 (30 same-type, similar-size sales, last 6 mo) · in line with comps
+   MLS# 1190582206 · 6 days on market
+
+7. 85 Kestrel, Irvine 92618
+   $1,249,000 · 3 bd / 3 ba · 1,584 sqft · Condominium
+   Comps: ~$1,248,818 (112 same-type, similar-size sales, last 6 mo) · in line with comps
+   MLS# 1190537090 · 2 days on market
+
+Reply to let me know which ones you'd like to see in person.
+
+Best regards,
+Your real estate agent
+
+--
+Based on MLS listing and recorded sales data. Prices and availability can change, so please confirm details before acting on them.
+
+━━━━━━━━━━
+Reply with your client's email address to address it (one address). Nothing is sent until you reply *send*.
+_Drafts expire after 30 minutes._
+
+────────────────────
+
+👤 cancel
+
+🤖 🗑 Draft discarded. Nothing was sent.
+
+────────────────────
+
+👤 weekly market report for Pasadena to client@example.com
+
+🤖 📧 *Draft email* (not sent, waiting for your approval)
+To: client@example.com
+Subject: Pasadena weekly market report: week ending 2026-09-17
+
+Hi,
+
+Here's this week's Pasadena housing market report, based on recorded home sales.
+
+Pasadena market (565 sales in the last 12 months, data through 2026-09-17)
+- Median sale price: $1,292,385
+- Median price per sqft: $797
+- Typical days on market: 18
+- Homes sell at about 101% of asking; 54% sold over asking
+- Active listings: 316 (~3.2 months of supply, seller's market)
+
+This week (7 days ending 2026-09-17): 9 sales, median $1,055,000 (week before: 22, median $1,275,000)
+Top sale this week: 3426 Avondale Road, $2,700,000
+
+Monthly median sale price:
+- Apr 2026: $1,247,500 · 92 sales
+- May 2026: $1,300,000 · 93 sales
+- Jun 2026: $1,300,000 · 102 sales
+- Jul 2026: $1,150,000 · 107 sales
+- Aug 2026: $1,310,500 · 98 sales
+- Sep 2026 (partial): $1,275,000 · 38 sales
+
+Prices are rising: the median sale price moved +5.1% over the period shown, and it's a seller's market (homes sell at ~101% of asking).
+
+Happy to talk through what this means for buying or selling.
+
+Best regards,
+Your real estate agent
+
+--
+Sales data through 2026-09-17. Based on MLS listing and recorded sales data. Prices and availability can change, so please confirm details before acting on them.
+
+━━━━━━━━━━
+Reply *send* to send it to client@example.com, or *cancel* to discard it. Nothing is sent until you reply *send*.
+_Drafts expire after 30 minutes._
+
+────────────────────
+
+👤 send
+
+🤖 ✅ *Email sent* to client@example.com
+Subject: Pasadena weekly market report: week ending 2026-09-17
+_(Dry run: the message was saved to the outbox folder, not delivered.)_
+
+────────────────────
+
+👤 export all listings to csv
+
+🤖 I can't export or bulk-download the MLS data. I can show up to 50 results at a time, so try a narrower search like "3 bed homes in Irvine under 1.5M".
+
+────────────────────
+

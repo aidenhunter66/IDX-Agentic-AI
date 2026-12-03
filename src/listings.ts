@@ -76,7 +76,12 @@ const LISTING_COLUMNS = `
   PoolPrivateYN, ViewYN, FireplaceYN, PhotoCount,
   LA1_UserFirstName, LA1_UserLastName, LO1_OrganizationName`;
 
+// Week 11 guardrail: no query returns more than 50 rows to a user, so the
+// assistant can't be used to bulk-download the MLS data.
+export const MAX_ROWS = 50;
+
 export async function searchActiveListings(filters: PropertyFilters, page = 1, limit = 10) {
+  limit = Math.max(1, Math.min(limit, MAX_ROWS));
   const offset = (page - 1) * limit;
   const { where, params } = activeWhere(filters);
   const sql = `SELECT ${LISTING_COLUMNS} FROM rets_property ${where} ORDER BY L_SystemPrice ASC LIMIT ? OFFSET ?`;
@@ -139,4 +144,38 @@ export async function getListingsByListingIds(listingIds: string[]) {
   );
   const byId = new Map(rows.map((r) => [r.L_ListingID, r]));
   return listingIds.map((id) => byId.get(id)).filter((r) => r != null);
+}
+
+// Week 11 listing alerts: active listings matching a saved search that came on
+// the market in the last `days` days. The data is a snapshot, so "today" is the
+// newest listing contract date in the table, not the clock. Listings already
+// sent in an earlier alert are skipped.
+export async function newListings(filters: PropertyFilters, exclude: string[] = [], days = 7, limit = 10) {
+  const { where, params } = activeWhere(filters);
+  const [{ snapshot }] = await query<{ snapshot: string }>(
+    `SELECT DATE_FORMAT(MAX(ListingContractDate), '%Y-%m-%d') AS snapshot FROM rets_property
+     WHERE L_Status = 'Active' AND ListingContractDate <= CURDATE()`);
+  const skip = exclude.length ? ` AND L_ListingID NOT IN (${exclude.map(() => "?").join(", ")})` : "";
+  const rows = await query<ListingRow>(
+    `SELECT ${LISTING_COLUMNS} FROM rets_property ${where}
+       AND OnMarketDate >= DATE_SUB(?, INTERVAL ? DAY) AND OnMarketDate <= ?${skip}
+     ORDER BY OnMarketDate DESC, L_SystemPrice ASC LIMIT ?`,
+    [...params, snapshot, days, snapshot, ...exclude, Math.min(limit, MAX_ROWS)]);
+  return { snapshot, rows };
+}
+
+// The first photo URL of each listing (L_Photos is a JSON array of URLs).
+export async function firstPhotos(listingIds: string[]) {
+  if (listingIds.length === 0) return new Map<string, string>();
+  const rows = await query<{ L_ListingID: string; L_Photos: string | null }>(
+    `SELECT L_ListingID, L_Photos FROM rets_property WHERE L_ListingID IN (${listingIds.map(() => "?").join(", ")})`,
+    listingIds);
+  const out = new Map<string, string>();
+  for (const r of rows) {
+    try {
+      const url = JSON.parse(r.L_Photos ?? "[]")[0];
+      if (typeof url === "string" && url.startsWith("https://")) out.set(r.L_ListingID, url);
+    } catch {}
+  }
+  return out;
 }

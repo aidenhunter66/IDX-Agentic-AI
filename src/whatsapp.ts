@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { orchestrate } from "./orchestrator.ts";
+import { redact } from "./email.ts";
 
 // Week 10: the WhatsApp layer. The OpenClaw plugin (whatsapp-plugin/) hands
 // every WhatsApp DM to onWhatsAppMessage and sends back whatever it returns:
@@ -49,7 +50,7 @@ export async function onWhatsAppMessage(message: string, userId: string,
     const result = await run(text, userId);
     return formatForWhatsApp(result.text) || ERROR_REPLY;
   } catch (err) {
-    console.error(`Orchestration error: ${(err as Error).message}`);
+    console.error(`Orchestration error: ${redact((err as Error).message)}`);
     return ERROR_REPLY;
   }
 }

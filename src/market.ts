@@ -165,3 +165,33 @@ export async function suggestCities(area: string) {
   );
   return rows.map((r) => r.City);
 }
+
+// Week 11 weekly market report: sales in the last 7 days of data vs. the 7 days
+// before, plus the highest sale of the week. Like the trend, "this week" ends at
+// the last real close date in california_sold.
+export type WeeklySnapshot = {
+  weekEnding: string;
+  sales: number; medianPrice: number | null;
+  prevSales: number; prevMedianPrice: number | null;
+  top: { address: string; price: number } | null;
+};
+
+export async function getWeeklySnapshot(area: string, type: string | null = null): Promise<WeeklySnapshot> {
+  const { last } = await dataRange();
+  let where = `WHERE ${isZip(area) ? "PostalCode" : "City"} = ? AND PropertyType = 'Residential'
+    AND CloseDate > DATE_SUB(?, INTERVAL 14 DAY) AND CloseDate <= ?`;
+  const params: any[] = [area.trim(), last, last];
+  if (type) { where += " AND PropertySubType = ?"; params.push(type); }
+  const rows = await query<{ CloseDate: string; ClosePrice: number; UnparsedAddress: string }>(
+    `SELECT CloseDate, ClosePrice, UnparsedAddress FROM california_sold ${where}`, params);
+  const weekStart = new Date(new Date(`${last}T00:00:00Z`).getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
+  const thisWeek = rows.filter((r) => r.CloseDate > weekStart);
+  const prev = rows.filter((r) => r.CloseDate <= weekStart);
+  const top = thisWeek.reduce<typeof rows[number] | null>((a, r) => (!a || r.ClosePrice > a.ClosePrice ? r : a), null);
+  return {
+    weekEnding: last,
+    sales: thisWeek.length, medianPrice: median(thisWeek.map((r) => r.ClosePrice)),
+    prevSales: prev.length, prevMedianPrice: median(prev.map((r) => r.ClosePrice)),
+    top: top ? { address: top.UnparsedAddress, price: top.ClosePrice } : null,
+  };
+}

@@ -27,4 +27,6 @@ node {baseDir}/orchestrate.ts "<the user's message, verbatim>"
 - Send the output exactly as printed: same order, same wording, same formatting. Don't add,
   remove, reorder, summarize, or "improve" sections, listings, numbers, or sources, and don't add an intro line.
 - If it prints a question ("Which city...?", "What is your budget?"), send that question as-is.
-- Email drafts are never sent. Send the draft to the user so they can copy it.
+- Emails need the user's approval. The command drafts them and only sends after the user replies
+  exactly "send". Pass "send", "cancel" and email addresses to the command word for word, and never
+  say an email was sent unless the command printed "Email sent".

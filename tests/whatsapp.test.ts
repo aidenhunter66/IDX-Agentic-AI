@@ -9,6 +9,8 @@ import path from "node:path";
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "idx-wa-"));
 process.env.IDX_SESSIONS_FILE = path.join(tmpDir, "sessions.json"); // the plugin's child processes inherit this
+process.env.IDX_EMAIL_FILE = path.join(tmpDir, "email.json");
+process.env.IDX_EMAIL_LOG = path.join(tmpDir, "email-log.jsonl");
 
 const { formatForWhatsApp, userIdFor, onWhatsAppMessage, ERROR_REPLY } = await import("../src/whatsapp.ts");
 const { getSession } = await import("../src/session.ts");

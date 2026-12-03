@@ -26,6 +26,7 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 5. Build the RAG knowledge index (seconds, under $0.01): `node skills/knowledge/build-knowledge.ts`. Regenerates `knowledge/schema.md` and `knowledge/market-summaries.md` and downloads the Trestle RESO field docs into `data/`.
 6. Make the Week 9 orchestrator the single entry point: in `~/.openclaw/openclaw.json` set `agents.entries.main.skills` to `["orchestrator"]`. The other skill folders stay as standalone CLIs that the orchestrator reuses.
 7. Week 10 WhatsApp layer: link the plugin so WhatsApp DMs go straight to the orchestrator (from your OpenClaw checkout): `node openclaw.mjs plugins install --link <repo>/whatsapp-plugin --force --accept-capabilities`, then restart the gateway.
+8. Week 11 email: set `EMAIL_USER` (Gmail address) and `EMAIL_PASSWORD` (a Gmail [app password](https://myaccount.google.com/apppasswords)) in `~/.openclaw/.env`, or set `EMAIL_DRY_RUN=1` to save approved emails to `data/outbox/` instead of sending them. Emails are only sent after the user replies "send" to a draft.
 
 ## Progress
 - [x] Week 0: Environment setup ([proof: WhatsApp round-trip](week-0/week0-agentic-ai.png))

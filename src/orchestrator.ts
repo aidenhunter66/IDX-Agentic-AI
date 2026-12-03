@@ -1,14 +1,16 @@
 import { query } from "./db.ts";
-import { handleTurn, searchNow, describeFilters } from "./conversation.ts";
-import { getMarketStats, suggestCities, type MarketStats } from "./market.ts";
+import { handleTurn, searchNow, describeFilters, toFilters } from "./conversation.ts";
+import { getMarketStats, getWeeklySnapshot, suggestCities, type MarketStats } from "./market.ts";
 import { loadIndex } from "./embeddings.ts";
-import { findTarget, parseReference, recommendSimilar, type Reference } from "./recommend.ts";
+import { findTarget, parseReference, recommendSimilar, validateWithComps, type Reference } from "./recommend.ts";
 import { loadKnowledge, ragAnswer, generate } from "./rag.ts";
-import { getListingsByListingIds, type ListingRow } from "./listings.ts";
+import { getListingsByListingIds, newListings, firstPhotos, MAX_ROWS, type ListingRow } from "./listings.ts";
 import { getSession, updateSession } from "./session.ts";
 import { listingCard, compLine, marketSummary, marketCompareLine } from "./format.ts";
 import { parsePropertyQuery, type PropertyFilters } from "../skills/property-search/parser.ts";
 import { semanticSearch } from "../skills/semantic-search/semantic.ts";
+import { draftEmail, renderEmail, saveDraft, previewDraft, handleEmailReply, recipientFrom, getEmailState,
+  updateEmailState, redact, EMAIL_ADDRESS, MAX_EMAIL_LISTINGS, type EmailKind, type EmailListing } from "./email.ts";
 
 // Week 9: one entry point for every message. classifyIntent decides which
 // agents a message needs; orchestrate runs them (in parallel when there are
@@ -78,7 +80,7 @@ const ZIP = /\b(9[0-6]\d{3})\b/;
 // ---------------------------------------------------------------- classify
 
 const RULES: Record<Agent, RegExp> = {
-  email: /\b(e-?mail|draft|write (?:it |this |that )?up|write (?:me |them |my client )?an? |send (?:this|these|it|that|them) to)\b/i,
+  email: /\b(e-?mail|draft|write (?:it |this |that )?up|write (?:me |them |my client )?an? |send (?:this|these|it|that|them|#\d{1,2}) to|save (?:this |my |the )?search|(?:listing|new[- ]listings?|new homes?) alerts?|alert me|(?:weekly |monthly )?market report|weekly report)\b/i,
   recommend: /\b(similar|more like|(?:homes?|houses?|ones?|anything|something|places?|listings?) like|comparable to)\b/i,
   knowledge: /\b(what (?:does|do) .+ (?:mean|stand for)|mean(?:s|ing)? of|defin(?:e|ition)|columns?|fields?|schema|RESO|L_[A-Za-z]\w*|LM_\w+|what(?: is|'s| are) (?:an? |the term )(?!good time)|explain (?:what|how) (?:an? )?)\b/i,
   market: /\b((?<!on the )(?<!on )market|median|average (?:sale |home )?prices?|(?:home |house |condo )?prices? (?:are |have been |been )?(?:rising|falling|going|trend|up|down|changing)|(?:are|is) (?:home |house )?prices|(?:home|house|condo|townho\w+) (?:prices|values)|prices? (?:in|for) |trends?|days on market|how (?:fast|quickly|long) .*sell|price per (?:sq|square)|\$\/sqft|inventory|months of supply|good time to (?:buy|sell)|apprecia|sale-to-list|list-to-close|over asking|compare|vs\.?|versus|buyer'?s market|seller'?s market|appreciat)/i,
@@ -94,7 +96,10 @@ const SMALL_TALK = /^\s*(hi|hello|hey|yo|thanks|thank you|thx|ok|okay|cool|great
 const FOLLOW_UP = /^\s*(more|next( page| 5)?|show more|start over|new search|reset|any|anything|no preference|no limit|skip)\s*[.!]?\s*$/i;
 
 function rulesClassify(text: string, filters: PropertyFilters, cities: string[], hasPlace: boolean): Agent[] {
-  const hit = new Set((Object.keys(RULES) as Agent[]).filter((a) => RULES[a].test(text)));
+  // "save this search" and "listing alert" are email requests, not new searches.
+  const forSearch = text.replace(/\bsave (?:this |my |the |a )?search\b/gi, "save it").replace(/\b(?:listing|new[- ]listings?) alerts?\b/gi, "alert me");
+  const isSearch = RULES.search.test(forSearch);
+  const hit = new Set((Object.keys(RULES) as Agent[]).filter((a) => (a === "search" ? isSearch : RULES[a].test(text))));
   // "Is Irvine or Tustin cheaper?" compares two markets.
   if (cities.length >= 2 && /\b(cheaper|more expensive|better|bigger|faster|or)\b/i.test(text)) hit.add("market");
   const hasFilters = filters.beds != null || filters.baths != null || filters.sqft != null ||
@@ -114,10 +119,10 @@ function rulesClassify(text: string, filters: PropertyFilters, cities: string[],
   if (hit.has("recommend")) hit.delete("search");
   // An email request about listings/markets doesn't need those words to run their agents again,
   // unless the user also asked to find or look something up ("find condos in Irvine and email me").
-  if (hit.has("email") && !RULES.search.test(text)) hit.delete("search");
+  if (hit.has("email") && !isSearch) hit.delete("search");
   if (hit.has("email") && !/\b(how|are|is|what)\b/i.test(text)) hit.delete("market");
   // "How fast do homes sell in Irvine?" mentions homes but is only a market question.
-  if (hit.has("market") && hit.has("search") && !RULES.search.test(text) && !hasFilters && !DESCRIPTIVE.test(text) && !AFFORDABLE.test(text)) {
+  if (hit.has("market") && hit.has("search") && !isSearch && !hasFilters && !DESCRIPTIVE.test(text) && !AFFORDABLE.test(text)) {
     hit.delete("search");
   }
   return [...hit];
@@ -128,7 +133,7 @@ const LLM_PROMPT = `You route messages for a California real estate WhatsApp ass
 - market: market numbers for a city/ZIP (prices, trends, days on market, inventory, comparisons)
 - recommend: homes similar to one specific home the user points at
 - knowledge: definitions of real estate terms or the database's columns/fields
-- email: draft an email summarizing listings or market info
+- email: draft an email (listings, one property, market report, new-listing alert) or save a search for alerts
 Reply with ONLY a JSON array of the agents the message needs (one or more), or [] if none fit
 (greetings, small talk, off-topic). Example: ["search","market"]
 
@@ -200,7 +205,7 @@ export async function propertySearchAgent(text: string, userId: string,
     if (results.length === 0) {
       return { agent: "search", text: `${desc ? `Filters: ${desc}\n` : ""}No active listings match. Try removing a filter.` };
     }
-    updateSession(userId, { lastShown: results.map(({ row }, i) => ({ n: i + 1, listingId: row.L_ListingID })) });
+    updateSession(userId, { lastShown: results.map(({ row }, i) => ({ n: i + 1, listingId: row.L_ListingID })), lastShownBy: "search" });
     return {
       agent: "search",
       text: [desc ? `Filters: ${desc}` : null, opts.note, `Top ${results.length} closest matches:\n`,
@@ -286,7 +291,8 @@ export async function recommendationAgent(text: string, userId: string): Promise
     };
   }
   const { target: t, results } = await recommendSimilar(target, index);
-  updateSession(userId, { lastShown: results.map((r, i) => ({ n: i + 1, listingId: r.row.L_ListingID })) });
+  updateSession(userId, { lastShown: results.map((r, i) => ({ n: i + 1, listingId: r.row.L_ListingID })),
+    lastShownBy: "recommend", similarTo: `${t.row.L_Address}, ${t.row.L_City}` });
   const { row } = t;
   return {
     agent: "recommend",
@@ -306,60 +312,142 @@ export async function ragAgent(text: string): Promise<AgentResult> {
   return { agent: "knowledge", text: `${answer}\n\n_Sources: ${sources.join(", ")}_` };
 }
 
-// Plain-text email (no WhatsApp *bold*) built from the listings the user was
-// last shown and/or a market snapshot. It is only a draft: nothing is sent.
-export function draftEmail(listings: ListingRow[], stats: MarketStats | null) {
-  const money = (n: number | null) => (n == null ? "?" : "$" + Math.round(n).toLocaleString("en-US"));
-  const city = stats?.area ?? (listings.length && listings.every((l) => l.L_City === listings[0].L_City) ? listings[0].L_City : null);
-  const subject = [
-    listings.length ? `${listings.length} home${listings.length === 1 ? "" : "s"}${city ? ` in ${city}` : " for you"}` : null,
-    stats ? `${listings.length ? "" : `${stats.area} `}market update` : null,
-  ].filter(Boolean).join(" + ");
+// ---------------------------------------------------------------- email (Week 11)
 
-  const lines = [`Subject: ${subject}`, "", "Hi [Client name],", ""];
-  if (listings.length) {
-    lines.push("Here are some homes that match what you're looking for:", "");
-    listings.forEach((l, i) => {
-      lines.push(`${i + 1}. ${l.L_Address}, ${l.L_City} ${l.L_Zip}`,
-        `   ${money(l.price)} · ${l.beds ?? "?"} bd / ${l.baths == null ? "?" : Number(l.baths)} ba · ${l.sqft ? l.sqft.toLocaleString("en-US") + " sqft" : "size n/a"}` +
-          (l.type ? ` · ${l.type.replace(/([a-z])([A-Z])/g, "$1 $2")}` : ""),
-        `   MLS# ${l.L_DisplayId}`);
-    });
-    lines.push("");
-  }
-  if (stats) {
-    lines.push(`${stats.area} market snapshot (${stats.sales.toLocaleString("en-US")} sales, data through ${stats.dataThrough}):`,
-      `- Median sale price: ${money(stats.medianPrice)}`,
-      `- Median price per sqft: ${money(stats.medianPpsf)}`,
-      `- Typical days on market: ${stats.medianDom ?? "?"}`,
-      `- Homes sell at about ${stats.saleToListPct?.toFixed(0) ?? "?"}% of asking`);
-    const takeaway = marketTakeaway(stats);
-    if (takeaway) lines.push("", takeaway.replace(/\*/g, ""));
-    lines.push("");
-  }
-  lines.push(listings.length ? "Let me know which ones you'd like to see in person, and I'll set up showings." :
-    "Happy to talk through what this means for your search.", "", "Best,", "[Your name]");
-  return lines.join("\n");
+// Week 11: the email agent only ever *drafts*. The draft is saved as
+// "pending_approval" and shown in WhatsApp; email.ts sends it only after the
+// user names one recipient and replies "send".
+const SAVE_SEARCH = /\bsave (?:this |my |the |a )?search\b/i;
+const ALERT = /\b(?:(?:listing|new[- ]listings?|new homes?) alerts?|alert me)\b|\bnew listings?\b/i;
+const REPORT = /\b(?:(?:weekly|monthly) )?(?:market )?report\b/i;
+const PICK = /#(\d{1,2})\b|\b(first|second|third|fourth|fifth|last) (?:one|home|house|listing|property)\b/i;
+const DATA_NOTE = "Based on MLS listing and recorded sales data. Prices and availability can change, so please confirm details before acting on them.";
+
+// Listings with a comp check and a photo for each, as an email shows them.
+async function emailListings(rows: ListingRow[], scores: Map<string, number> = new Map()): Promise<EmailListing[]> {
+  rows = rows.slice(0, MAX_EMAIL_LISTINGS);
+  const [photos, comps] = await Promise.all([
+    firstPhotos(rows.map((r) => r.L_ListingID)),
+    Promise.all(rows.map((r) => validateWithComps(r.L_City, r.sqft, r.price, r.type).catch(() => null))),
+  ]);
+  return rows.map((row, i) => ({ row, comps: comps[i], photo: photos.get(row.L_ListingID) ?? null, score: scores.get(row.L_ListingID) }));
+}
+
+// Filters named in the message ("alert me about 3 bed homes in Irvine"), or null.
+async function filtersFrom(text: string) {
+  const parsed = await parsePropertyQuery(text);
+  if (!parsed.city) parsed.city = (await findCities(text))[0] ?? null;
+  return parsed.city ? parsed : null;
+}
+
+function draftReply(userId: string, to: string | null, kind: EmailKind, parts: Parameters<typeof renderEmail>[0],
+  listingIds: string[] = [], note?: string): AgentResult {
+  const { draft } = draftEmail(to, renderEmail(parts), kind, listingIds);
+  const replaced = getEmailState(userId).draft?.status === "pending_approval";
+  saveDraft(userId, draft);
+  const notes = [note, replaced ? "_(This replaces your previous unsent draft.)_" : null].filter(Boolean).join("\n");
+  return { agent: "email", text: previewDraft(draft, notes || undefined) };
 }
 
 export async function emailDraftAgent(text: string, userId: string, stats: MarketStats | null = null): Promise<AgentResult> {
   const session = getSession(userId);
-  const wantsMarket = stats != null || /\b(market|prices?|trends?|stats|numbers)\b/i.test(text);
-  const wantsListings = /\b(homes?|houses?|listings?|results?|these|them|those|properties|condos?|townho\w+)\b/i.test(text) || !wantsMarket;
+  const { to, error } = recipientFrom(text);
+  const plain = text.replace(EMAIL_ADDRESS, " ");
+  const saved = getEmailState(userId).savedSearch;
 
-  const listings = wantsListings && session.lastShown?.length
-    ? await getListingsByListingIds(session.lastShown.slice(0, 5).map((s) => s.listingId)) : [];
+  // "Save this search" / "alert me about new 3 bed homes in Irvine": remember the
+  // filters for listing alerts. Saving never sends anything.
+  if (SAVE_SEARCH.test(plain) || ALERT.test(plain)) {
+    const named = await filtersFrom(plain);
+    const filters = named ?? (saved?.filters as PropertyFilters | undefined) ?? (session.city ? toFilters(session) : null);
+    if (!filters) {
+      return { agent: "email", text: "There's no search to use yet. Search first (e.g. \"3 bed homes in Irvine under 1.5M\"), then say \"save this search\"." };
+    }
+    const clean = Object.fromEntries(Object.entries(filters).filter(([, v]) => v != null)) as PropertyFilters;
+    const label = describeFilters(clean);
+    const isNew = !saved || describeFilters(saved.filters as PropertyFilters) !== label;
+    const savedSearch = updateEmailState(userId, (s) => {
+      s.savedSearch = { filters: clean, label, to: to ?? s.savedSearch?.to ?? null, savedAt: Date.now(), alerted: isNew ? [] : s.savedSearch!.alerted };
+    }).savedSearch!;
+
+    if (!ALERT.test(plain)) {
+      return {
+        agent: "email",
+        text: `🔔 *Search saved:* ${label}${savedSearch.to ? ` (alerts go to ${savedSearch.to})` : ""}\n` +
+          `Say *listing alert* any time to draft an email of new listings that match. Alerts are never sent on their own: each one waits for your *send*.`,
+      };
+    }
+    const { snapshot, rows } = await newListings(clean, savedSearch.alerted, 7, MAX_EMAIL_LISTINGS);
+    if (rows.length === 0) {
+      return { agent: "email", text: `No new listings for ${label} in the last 7 days of data (through ${snapshot}) that you haven't already been sent. Nothing to email.` };
+    }
+    return draftReply(userId, savedSearch.to, "listing-alert", {
+      subject: `${rows.length} new listing${rows.length === 1 ? "" : "s"}: ${label}`,
+      intro: `${rows.length === 1 ? "A new listing matches" : `${rows.length} new listings match`} your search (${label}), listed in the 7 days up to ${snapshot}:`,
+      listings: await emailListings(rows),
+      outro: "Reply to let me know which ones you'd like to see in person.",
+      dataNote: DATA_NOTE,
+    }, rows.map((r) => r.L_ListingID), error);
+  }
+
+  // Weekly market report from california_sold.
+  if (REPORT.test(plain)) {
+    const area = (await findCities(plain))[0] ?? plain.match(ZIP)?.[1] ?? stats?.area ?? session.lastArea ?? session.city;
+    if (!area) return { agent: "email", text: "Which city or ZIP code should the market report cover? E.g. \"weekly market report for Irvine\"." };
+    const [s, weekly] = await Promise.all([stats?.area === area ? stats : getMarketStats(area), getWeeklySnapshot(area)]);
+    if (!s) return { agent: "email", text: `No recent sales found for ${area}, so there's no report to draft.` };
+    return draftReply(userId, to, "market-report", {
+      subject: `${s.area} weekly market report: week ending ${weekly.weekEnding}`,
+      intro: `Here's this week's ${s.area} housing market report, based on recorded home sales.`,
+      stats: s, weekly, takeaway: marketTakeaway(s),
+      outro: "Happy to talk through what this means for buying or selling.",
+      dataNote: `Sales data through ${s.dataThrough}. ${DATA_NOTE}`,
+    }, [], error);
+  }
+
+  // "Email #2 to ..." / "send the second one to ...": a one-home summary.
+  const pick = plain.match(PICK);
+  if (pick && session.lastShown?.length) {
+    const n = pick[1] ? Number(pick[1]) : pick[2].toLowerCase() === "last" ? Math.max(...session.lastShown.map((s) => s.n)) : ORDINALS[pick[2].toLowerCase()];
+    const shown = session.lastShown.find((s) => s.n === n);
+    const [row] = shown ? await getListingsByListingIds([shown.listingId]) : [];
+    if (!row) return { agent: "email", text: `I don't have a #${n} from the last results.` };
+    return draftReply(userId, to, "property-summary", {
+      subject: `${row.L_Address}, ${row.L_City}: $${row.price.toLocaleString("en-US")}`,
+      intro: "Here's a home I think you'll like, with a check against recent comparable sales:",
+      listings: await emailListings([row]),
+      outro: "Let me know if you'd like to see it in person.",
+      dataNote: DATA_NOTE,
+    }, [row.L_ListingID], error);
+  }
+
+  // The listings the user just saw (search results or recommendations) and/or a market snapshot.
+  const wantsMarket = stats != null || /\b(market|prices?|trends?|stats|numbers)\b/i.test(plain);
+  const wantsListings = /\b(homes?|houses?|listings?|results?|these|them|those|properties|condos?|townho\w+)\b/i.test(plain) || !wantsMarket;
+  const rows = wantsListings && session.lastShown?.length
+    ? await getListingsByListingIds(session.lastShown.slice(-5).map((s) => s.listingId)) : [];
   if (wantsMarket && !stats) {
-    const area = (await findCities(text))[0] ?? text.match(ZIP)?.[1] ?? session.city ?? listings[0]?.L_City;
+    const area = (await findCities(plain))[0] ?? plain.match(ZIP)?.[1] ?? session.lastArea ?? session.city ?? rows[0]?.L_City;
     if (area) stats = await getMarketStats(area);
   }
-  if (listings.length === 0 && !stats) {
+  if (rows.length === 0 && !stats) {
     return { agent: "email", text: "There's nothing to put in an email yet. Search for homes or ask about a city's market first, then say \"email this to my client\"." };
   }
-  return {
-    agent: "email",
-    text: `📧 *Draft email* (not sent, copy and edit it before sending):\n\n${draftEmail(listings, stats)}`,
-  };
+  const digest = rows.length > 0 && session.lastShownBy === "recommend";
+  const city = stats?.area ?? (rows.length && rows.every((l) => l.L_City === rows[0].L_City) ? rows[0].L_City : null);
+  const subject = digest ? `Homes similar to ${session.similarTo ?? "one you liked"}` : [
+    rows.length ? `${rows.length} home${rows.length === 1 ? "" : "s"}${city ? ` in ${city}` : " for you"}` : null,
+    stats ? `${rows.length ? "" : `${stats.area} `}market update` : null,
+  ].filter(Boolean).join(" + ");
+  return draftReply(userId, to, digest ? "recommendation-digest" : rows.length ? "listings" : "market-report", {
+    subject,
+    intro: digest ? `Here are homes similar to ${session.similarTo ?? "the one you liked"}, each checked against recent comparable sales:`
+      : rows.length ? "Here are some homes that match what you're looking for:" : `Here's a quick update on the ${stats!.area} market:`,
+    listings: await emailListings(rows),
+    stats, takeaway: stats ? marketTakeaway(stats) : null,
+    outro: rows.length ? "Let me know which ones you'd like to see in person, and I'll set up showings." : "Happy to talk through what this means for your search.",
+    dataNote: stats ? `Sales data through ${stats.dataThrough}. ${DATA_NOTE}` : DATA_NOTE,
+  }, rows.map((r) => r.L_ListingID), error);
 }
 
 // ---------------------------------------------------------------- orchestrate
@@ -381,13 +469,28 @@ export function formatCombinedResponse(results: AgentResult[]) {
   return results.map((r) => r.text.startsWith(HEADINGS[r.agent].slice(0, 2)) ? r.text : `${HEADINGS[r.agent]}\n${r.text}`).join("\n\n━━━━━━━━━━\n\n");
 }
 
+// Week 11 guardrail: the assistant shows at most 50 rows at a time and never
+// exports or bulk-downloads the MLS datasets.
+export const BULK = /\b(export|download|dump|scrape|extract|copy)\b.{0,40}\b(all|entire|whole|full|every|complete)\b.{0,30}\b(listings?|homes?|propert(?:y|ies)|sales|data(?:base|set)?|tables?|records|rows|mls)\b|\b(export|download|dump)\b.{0,30}\b(csv|excel|spreadsheet|json|sql|database|dataset|tables?)\b|\b(rets_property|california_sold)\b.{0,20}\b(dump|export|download)\b/i;
+export const BULK_REPLY = `I can't export or bulk-download the MLS data. I can show up to ${MAX_ROWS} results at a time, so try a narrower search like "3 bed homes in Irvine under 1.5M".`;
+
 export async function orchestrate(text: string, userId = "default") {
+  // A reply to a pending email draft ("send", "cancel", an address) is handled
+  // before anything else, so "send" can never be read as something new.
+  const emailReply = await handleEmailReply(text, userId);
+  if (emailReply != null) return { route: finish(["email"], "follow-up"), text: emailReply };
+  if (BULK.test(text)) return { route: finish([], "rules"), text: BULK_REPLY };
+
+  const full = text;
+  // Email addresses only matter to the email agent; the other agents (and the
+  // routing) see the message without them, so "jane@irvine.com" isn't a city.
+  text = text.replace(EMAIL_ADDRESS, "my client");
   const route = await classifyIntent(text, userId);
   const { agents } = route;
   if (agents.length === 0) {
     return {
       route,
-      text: "I can help you find homes, check a city's market, find homes similar to one you like, explain real estate terms, or draft an email. For example: \"3 bed homes in Irvine under 1.5M\" or \"Are prices rising in Pasadena?\"",
+      text: "I can help you find homes, check a city's market, find homes similar to one you like, explain real estate terms, or draft an email (sent only when you approve it). For example: \"3 bed homes in Irvine under 1.5M\" or \"Are prices rising in Pasadena?\"",
     };
   }
   if (!agents.includes("market")) updateSession(userId, { pendingAgent: undefined, lastAgent: agents[0] });
@@ -404,7 +507,7 @@ export async function orchestrate(text: string, userId = "default") {
         default: throw new Error(`unexpected agent ${agent}`);
       }
     } catch (err) {
-      return { agent, text: `(The ${agent} agent hit an error: ${(err as Error).message})` };
+      return { agent, text: `(The ${agent} agent hit an error: ${redact((err as Error).message)})` };
     }
   };
 
@@ -432,8 +535,8 @@ export async function orchestrate(text: string, userId = "default") {
   const first = await Promise.all(agents.filter((a) => a !== "email").map(run));
   if (agents.includes("email")) {
     const stats = first.find((r) => r.agent === "market")?.stats ?? null;
-    first.push(await emailDraftAgent(text, userId, stats).catch((err) =>
-      ({ agent: "email" as const, text: `(The email agent hit an error: ${(err as Error).message})` })));
+    first.push(await emailDraftAgent(full, userId, stats).catch((err) =>
+      ({ agent: "email" as const, text: `(The email agent hit an error: ${redact((err as Error).message)})` })));
   }
   // An email request usually just needs the draft, not the listings repeated.
   const shown = agents.includes("email") && !RULES.search.test(text) ? first.filter((r) => r.agent === "email") : first;

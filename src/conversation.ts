@@ -88,7 +88,7 @@ async function showResults(userId: string, session: UserSession, page: number) {
   // Keep the numbers from earlier pages of this search, so "#2" still works after "more".
   const earlier = page > 1 ? (session.lastShown ?? []).filter((s) => s.n < from) : [];
   const lastShown = [...earlier, ...rows.map((r, i) => ({ n: from + i, listingId: r.L_ListingID }))];
-  updateSession(userId, { ...session, page, lastResults: rows, lastShown });
+  updateSession(userId, { ...session, page, lastResults: rows, lastShown, lastShownBy: "search" });
   const hasMore = from + rows.length - 1 < total;
   return [
     header,
