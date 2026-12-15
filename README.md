@@ -30,8 +30,19 @@ Queries two MLS datasets in MySQL (`idx_exchange`):
 
 ## Progress
 - [x] Week 0: Environment setup ([proof: WhatsApp round-trip](week-0/week0-agentic-ai.png))
-- [x] Week 1: Architecture fundamentals
+- [x] Week 1: Architecture fundamentals ([workflow notes](week-01/architecture-workflow.md))
 - [x] Week 2: Natural language property search ([tests](week-02/test-results.txt), [WhatsApp demo](week-02/IMG_4040.jpeg))
 - [x] Week 3: MLS database integration ([tests](week-03/test-results.txt), [sample output](week-03/sample-output.txt), [WhatsApp search](week-03/IMG_4047.jpeg), [WhatsApp comps](week-03/IMG_4048.png))
 - [x] Week 4: Conversational search agent ([tests](week-04/test-results.txt), [sample conversation](week-04/sample-conversation.txt), WhatsApp: [1](week-04/IMG_4133.PNG) [2](week-04/IMG_4134.PNG) [3](week-04/IMG_4135.PNG) [4](week-04/IMG_4136.PNG) [5](week-04/IMG_4137.PNG))
 - [x] Week 5: Market statistics agent ([tests](week-05/test-results.txt), [sample output](week-05/sample-output.txt), WhatsApp: [1](week-05/IMG_4138.PNG) [2](week-05/IMG_4139.PNG) [3](week-05/IMG_4140.PNG))
+- [x] Week 6: Embeddings & vector search ([README](week-06/README.md), [tests](week-06/test-results.txt), [sample output](week-06/sample-output.txt))
+- [x] Week 7: Recommendation engine ([README](week-07/README.md), [tests](week-07/test-results.txt), [sample output](week-07/sample-output.txt))
+- [x] Week 8: RAG pipeline ([README](week-08/README.md), [tests](week-08/test-results.txt), [sample output](week-08/sample-output.txt))
+- [x] Week 9: Multi-agent orchestration ([README](week-09/README.md), [tests](week-09/test-results.txt), [sample output](week-09/sample-output.txt))
+- [x] Week 10: WhatsApp layer ([README](week-10/README.md), [tests](week-10/test-results.txt), [sample conversation](week-10/sample-conversation.txt))
+- [x] Week 11: Email agents & safety guardrails ([README](week-11/README.md), [tests](week-11/test-results.txt), [sample conversation](week-11/sample-conversation.txt), [sample market report](week-11/sample-market-report.html))
+- [ ] Week 12: Capstone
+  - [x] [Architecture diagram](docs/architecture.md)
+  - [x] [Schema notes](docs/schemaAnnotationDoc.md)
+  - [x] [Reflection](docs/reflection.md)
+  - [ ] Demo video
