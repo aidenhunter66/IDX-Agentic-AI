@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { query, closePool } from "../../src/db.ts";
 import { DATA_DIR } from "../../src/embeddings.ts";
-import { getMarketStats } from "../../src/market.ts";
+import { getMarketStats, dataRange } from "../../src/market.ts";
 import { marketSummary } from "../../src/format.ts";
 import { indexDocuments, saveKnowledge, type Doc } from "../../src/rag.ts";
 
@@ -82,10 +82,11 @@ async function schemaDoc(): Promise<string> {
 }
 
 async function marketDoc(): Promise<string> {
+  const { last } = await dataRange();
   const cities = await query<{ City: string }>(
     `SELECT City FROM california_sold WHERE PropertyType = 'Residential'
-       AND CloseDate >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH) AND CloseDate <= CURDATE()
-     GROUP BY City ORDER BY COUNT(*) DESC LIMIT ?`, [MARKET_CITIES]);
+       AND CloseDate > DATE_SUB(?, INTERVAL 12 MONTH) AND CloseDate <= ?
+     GROUP BY City ORDER BY COUNT(*) DESC LIMIT ?`, [last, last, MARKET_CITIES]);
   const parts = ["# Market Summaries", "",
     `Week 5 market analytics for the ${cities.length} California cities with the most sales in the last 12 months,`,
     `generated ${new Date().toISOString().slice(0, 10)} from california_sold and rets_property.`];

@@ -52,11 +52,15 @@ const isZip = (area: string) => /^\d{5}$/.test(area.trim());
 
 // The table only covers part of 2026, and a few rows have impossible future
 // close dates, so the real coverage is looked up instead of assumed.
-async function dataRange() {
-  const [row] = await query<{ first: string; last: string }>(
+// Every "last N months" window counts back from `last` (the newest real sale),
+// not from today: the data is a snapshot, and a window anchored to today would
+// shrink every week until it held no sales at all. Looked up once per process.
+let range: Promise<{ first: string; last: string }> | null = null;
+export function dataRange() {
+  range ??= query<{ first: string; last: string }>(
     `SELECT MIN(CloseDate) AS first, MAX(CloseDate) AS last FROM california_sold WHERE CloseDate <= CURDATE()`
-  );
-  return row;
+  ).then(([row]) => row).catch((err) => { range = null; throw err; });
+  return range;
 }
 
 function isPartialMonth(month: string, first: string, last: string) {
@@ -84,9 +88,9 @@ export async function getMarketStats(area: string, type: string | null = null, m
 
   let where = `WHERE ${isZip(area) ? "PostalCode" : "City"} = ?
     AND PropertyType = 'Residential'
-    AND CloseDate >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
-    AND CloseDate <= CURDATE()`;
-  const params: any[] = [area, months];
+    AND CloseDate > DATE_SUB(?, INTERVAL ? MONTH)
+    AND CloseDate <= ?`;
+  const params: any[] = [area, last, months, last];
   if (type) { where += " AND PropertySubType = ?"; params.push(type); }
 
   // Aggregated in code: MySQL has no MEDIAN, and medians keep the handful of

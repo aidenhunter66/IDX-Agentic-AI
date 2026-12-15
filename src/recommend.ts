@@ -1,4 +1,5 @@
 import { query } from "./db.ts";
+import { dataRange } from "./market.ts";
 import { DIMS, cosine, embedQuery, listingText, type IndexRow, type VectorIndex } from "./embeddings.ts";
 import { getListingsByIds, type ListingRow } from "./listings.ts";
 
@@ -39,12 +40,13 @@ const MIN_SAME_TYPE_COMPS = 3;
 
 // Is the list price supported by recent sales? Handbook comp check: average
 // $/sqft of residential sales in the same city, within +/-20% of the size, closed
-// in the last 6 months (future-dated rows in california_sold are ignored).
+// in the 6 months up to the newest real sale (future-dated rows are ignored).
 // Improvement: compare condos with condos, houses with houses, when there are at
 // least 3 same-type sales; otherwise fall back to all residential sales.
 export async function validateWithComps(city: string, sqft: number | null, price: number, type: string | null = null): Promise<CompCheck> {
   const none = { compPrice: null, listPrice: price, compCount: 0, deltaPct: null, sameType: false };
   if (!sqft) return none;
+  const { last } = await dataRange(); // the 6 months up to the newest sale, not up to today
   const comps = async (subType: string | null) => {
     const [row] = await query<{ avg_ppsf: string | null; comp_count: number }>(
       `SELECT AVG(ClosePrice / NULLIF(LivingArea, 0)) AS avg_ppsf, COUNT(*) AS comp_count
@@ -52,9 +54,9 @@ export async function validateWithComps(city: string, sqft: number | null, price
        WHERE City = ? AND PropertyType = 'Residential'
          ${subType ? "AND PropertySubType = ?" : ""}
          AND LivingArea BETWEEN ? AND ?
-         AND CloseDate >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
-         AND CloseDate <= CURDATE()`,
-      [city, ...(subType ? [subType] : []), sqft * 0.8, sqft * 1.2],
+         AND CloseDate > DATE_SUB(?, INTERVAL 6 MONTH)
+         AND CloseDate <= ?`,
+      [city, ...(subType ? [subType] : []), sqft * 0.8, sqft * 1.2, last, last],
     );
     return { avgPpsf: Number(row.avg_ppsf ?? 0), compCount: Number(row.comp_count) };
   };

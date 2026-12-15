@@ -60,10 +60,15 @@ test("comps: price is avg $/sqft of recent similar-size sales times sqft, delta 
 });
 
 test("comps: matches the handbook query exactly when no type is given", async () => {
+  // The handbook's 6-month window, counted back from the newest real sale instead
+  // of today (the data is a snapshot; a window tied to today empties over time).
+  const [{ last }] = await query<{ last: string }>(
+    "SELECT MAX(CloseDate) AS last FROM california_sold WHERE CloseDate <= CURDATE()");
   const [row] = await query<{ avg_ppsf: string; n: number }>(
     `SELECT AVG(ClosePrice / NULLIF(LivingArea,0)) AS avg_ppsf, COUNT(*) AS n FROM california_sold
      WHERE City = 'Irvine' AND PropertyType = 'Residential' AND LivingArea BETWEEN 1200 AND 1800
-       AND CloseDate >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH) AND CloseDate <= CURDATE()`);
+       AND CloseDate > DATE_SUB(?, INTERVAL 6 MONTH) AND CloseDate <= ?`, [last, last]);
+  assert.ok(Number(row.n) > 100, "a full 6 months of Irvine sales, not a window shrinking toward today");
   const c = await validateWithComps("Irvine", 1500, 1_000_000);
   assert.equal(c.compCount, Number(row.n));
   assert.equal(c.compPrice, Math.round(Number(row.avg_ppsf) * 1500));

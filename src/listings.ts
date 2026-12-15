@@ -1,4 +1,5 @@
 import { query } from "./db.ts";
+import { dataRange } from "./market.ts";
 import type { PropertyFilters } from "../skills/property-search/parser.ts";
 
 // One row from searchActiveListings. mysql2 returns DECIMAL columns as strings.
@@ -115,7 +116,7 @@ export async function countActiveListings(filters: PropertyFilters) {
 
 export async function getSoldComps(city: string, months = 12) {
   // CloseDate is stored as 'YYYY-MM-DD' text; a few rows have impossible
-  // future dates, so anything after today is excluded.
+  // future dates, so the window ends at the newest real sale (dataRange).
   const sql = `
     SELECT
       ListingKey, UnparsedAddress, City, CloseDate, ClosePrice,
@@ -125,13 +126,14 @@ export async function getSoldComps(city: string, months = 12) {
       ListAgentFullName, ListOfficeName, BuyerOfficeName
     FROM california_sold
     WHERE City = ?
-      AND CloseDate >= DATE_SUB(CURDATE(), INTERVAL ? MONTH)
-      AND CloseDate <= CURDATE()
+      AND CloseDate > DATE_SUB(?, INTERVAL ? MONTH)
+      AND CloseDate <= ?
       AND PropertyType = 'Residential'
     ORDER BY CloseDate DESC
     LIMIT 50
   `;
-  return query<SoldRow>(sql, [city, months]);
+  const { last } = await dataRange(); // windows count back from the newest sale, not today
+  return query<SoldRow>(sql, [city, last, months, last]);
 }
 
 // Listings by MLS system ID (L_ListingID), in the same order as `listingIds`.

@@ -21,3 +21,6 @@ __pycache__/
 
 # Embedding index (rebuild with skills/semantic-search/build-index.ts)
 data/
+
+# Private study guide (never commit)
+information.md
